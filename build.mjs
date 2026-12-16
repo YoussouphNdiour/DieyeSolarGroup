@@ -1,5 +1,6 @@
 // Génère les pages HTML statiques : français dans public/, anglais dans public/en/ — usage : node build.mjs
-import { indeBody, indeLd, indeTeaser, indeFaq } from './src/inde.mjs';
+import { indeBody, indeLd, indeTeaser, indeFaq, productBody, productFaq } from './src/inde.mjs';
+import { boutiqueBody } from './src/boutique.mjs';
 import { mkdirSync, readFileSync, writeFileSync, statSync } from 'node:fs';
 import { company, services, projects, fieldPhotos, academy, clips, lang, t, setLang } from './src/data.mjs';
 import { page, icon, esc, waLink, base, img, projectJsonLd, courseJsonLd, articleJsonLd, breadcrumbJsonLd, faqPageJsonLd, cityBusinessJsonLd, setInlineCss } from './src/layout.mjs';
@@ -211,6 +212,24 @@ function buildPages() {
     description: t("Visite en vidéo de l'usine partenaire de Dieye Solar Group en Inde : de la matière première au panneau fini. Panneau DIEYE SOLAR 630 W bifacial TOPCon G12R, garantie 30 ans.", 'Video tour of Dieye Solar Group’s partner factory in India: from raw material to finished panel. DIEYE SOLAR 630 W bifacial TOPCon G12R panel, 30-year warranty.'),
     ld: indeLd(),
     body: indeBody({ pageHero }),
+  });
+
+  // Boutique et fiche produit DIEYE SOLAR
+  add('boutique.html', {
+    active: 'shop',
+    image: 'boutique-showroom',
+    title: t('Boutique : panneaux, onduleurs et batteries solaires', 'Shop: solar panels, inverters and batteries'),
+    description: t("Boutique Dieye Solar Group : panneaux DIEYE SOLAR, Canadian Solar, Jinko, JA Solar, onduleurs Deye, Sungrow, Huawei, batteries Dyness, Uhome. Le matériel que nous installons, devis sur WhatsApp.", 'Dieye Solar Group shop: DIEYE SOLAR, Canadian Solar, Jinko and JA Solar panels, Deye, Sungrow and Huawei inverters, Dyness and Uhome batteries. The equipment we install, quotes on WhatsApp.'),
+    ld: breadcrumbJsonLd([{ name: t('Accueil', 'Home'), url: `${company.url}${lang === 'en' ? '/en' : ''}/` }, { name: t('Boutique', 'Shop'), url: `${company.url}${lang === 'en' ? '/en' : ''}/boutique.html` }]),
+    body: boutiqueBody({ pageHero }),
+  });
+  add('panneau-dieye-solar-630w.html', {
+    active: 'shop',
+    image: 'video-dieye-solar-usine-inde-2',
+    title: t('Panneau solaire DIEYE SOLAR 630 W bifacial TOPCon : fiche produit', 'DIEYE SOLAR 630 W bifacial TOPCon solar panel: product sheet'),
+    description: t('Fiche produit du panneau DIEYE SOLAR 630 W : bifacial, TOPCon, format G12R, garantie 30 ans, fabriqué dans l’usine partenaire de DSG en Inde. Fiche technique et devis sur WhatsApp.', 'DIEYE SOLAR 630 W panel product sheet: bifacial, TOPCon, G12R format, 30-year warranty, made at DSG’s partner factory in India. Datasheet and quote on WhatsApp.'),
+    ld: faqPageJsonLd(productFaq().map(([q, a]) => ({ q, a }))),
+    body: productBody({ pageHero }),
   });
 
   // Pages activités
@@ -922,6 +941,10 @@ Slogan : « ${company.slogan} »
 ## Marque DIEYE SOLAR et visite de l'usine en Inde
 
 Dieye Solar Group lance sa propre marque de panneaux, DIEYE SOLAR : 630 W, bifacial TOPCon, format G12R, garantie 30 ans. Visite vidéo de l'usine partenaire en Inde, de la matière première au panneau fini : ${company.url}/visite-usine-inde.html
+
+## Boutique
+
+Le matériel que DSG installe (panneaux DIEYE SOLAR, Canadian Solar, Jinko, JA Solar ; onduleurs Deye, Sungrow ; batteries Dyness, Uhome, GSB), devis sur WhatsApp : ${company.url}/boutique.html — fiche du panneau DIEYE SOLAR 630 W : ${company.url}/panneau-dieye-solar-630w.html
 
 ## Réalisations phares
 

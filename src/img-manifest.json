@@ -1,4 +1,28 @@
 {
+"boutique-local-technique": {
+"w": 1600,
+"h": 900,
+"v": [
+480,
+800
+]
+},
+"boutique-panneaux": {
+"w": 1600,
+"h": 900,
+"v": [
+480,
+800
+]
+},
+"boutique-showroom": {
+"w": 1600,
+"h": 900,
+"v": [
+480,
+800
+]
+},
 "cablage-tableau": {
 "w": 1000,
 "h": 1778,

@@ -37,6 +37,42 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dsg.sn/visite-usine-inde.html" />
   </url>
   <url>
+    <loc>https://www.dsg.sn/boutique.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.dsg.sn/boutique.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dsg.sn/en/boutique.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dsg.sn/boutique.html" />
+  </url>
+  <url>
+    <loc>https://www.dsg.sn/en/boutique.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.dsg.sn/boutique.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dsg.sn/en/boutique.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dsg.sn/boutique.html" />
+  </url>
+  <url>
+    <loc>https://www.dsg.sn/panneau-dieye-solar-630w.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.dsg.sn/panneau-dieye-solar-630w.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dsg.sn/en/panneau-dieye-solar-630w.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dsg.sn/panneau-dieye-solar-630w.html" />
+  </url>
+  <url>
+    <loc>https://www.dsg.sn/en/panneau-dieye-solar-630w.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.dsg.sn/panneau-dieye-solar-630w.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dsg.sn/en/panneau-dieye-solar-630w.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dsg.sn/panneau-dieye-solar-630w.html" />
+  </url>
+  <url>
     <loc>https://www.dsg.sn/energie-solaire.html</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>yearly</changefreq>
