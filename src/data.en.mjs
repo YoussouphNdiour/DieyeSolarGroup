@@ -294,5 +294,8 @@ export const en = {
     'sav-nettoyage-brosse': { title: 'Cleaning panels with a rotating brush' },
     'casem-chantier': { title: 'CASEM AFRICA solar installation, Thiès', duration: '1 min 4 s' },
     'mbao-chantier': { title: 'Solar installation in Grand Mbao', duration: '53 s' },
+    'dieye-solar-usine-inde-1': { title: 'Factory visit in India: from raw material to panel (1/2)', duration: '5 min' },
+    'dieye-solar-usine-inde-2': { title: 'Factory visit in India: from raw material to panel (2/2)', duration: '5 min 8 s' },
+    'dieye-solar-toiture-usine-inde': { title: 'On the roof of the partner factory, in India', duration: '59 s' },
   },
 };

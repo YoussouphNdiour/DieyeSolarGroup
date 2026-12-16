@@ -417,6 +417,9 @@ const clipsFr = {
   'sav-nettoyage-brosse': { title: 'Nettoyage des panneaux à la brosse rotative', duration: '24 s' },
   'casem-chantier': { title: 'Installation solaire CASEM AFRICA, Thiès', duration: '1 min 4 s' },
   'mbao-chantier': { title: 'Installation solaire à Grand Mbao', duration: '53 s' },
+  'dieye-solar-usine-inde-1': { title: "Visite de l'usine en Inde : de la matière première au panneau (1/2)", duration: '5 min' },
+  'dieye-solar-usine-inde-2': { title: "Visite de l'usine en Inde : de la matière première au panneau (2/2)", duration: '5 min 8 s' },
+  'dieye-solar-toiture-usine-inde': { title: "Sur le toit de l'usine partenaire, en Inde", duration: '59 s' },
 };
 
 // ---------- Langue courante ----------
