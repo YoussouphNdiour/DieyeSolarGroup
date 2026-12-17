@@ -708,6 +708,13 @@ input[type='range'] { width: 100%; accent-color: var(--orange); height: 28px; }
 .blog-hero .blog-meta a { color: var(--blue); text-decoration: none; font-weight: 600; }
 .blog-hero .blog-meta a:hover { text-decoration: underline; }
 
+.blog-hero.has-img { position: relative; isolation: isolate; overflow: hidden; background: var(--navy); padding: clamp(96px, 11vw, 150px) 0 clamp(48px, 6vw, 80px); margin-bottom: 56px; }
+.blog-hero.has-img::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(13, 16, 52, 0.94) 15%, rgba(13, 16, 52, 0.7) 65%, rgba(13, 16, 52, 0.5)), linear-gradient(0deg, rgba(13, 16, 52, 0.85), transparent 55%); }
+.blog-hero.has-img h1 { color: #fff; }
+.blog-hero.has-img .blog-lead { color: rgba(255, 255, 255, 0.85); }
+.blog-hero.has-img .blog-meta, .blog-hero.has-img .crumbs, .blog-hero.has-img .crumbs a { color: rgba(255, 255, 255, 0.75); }
+.blog-hero.has-img .crumbs span { color: rgba(255, 255, 255, 0.4); }
+.blog-hero.has-img .crumbs a:hover, .blog-hero.has-img .blog-meta a { color: var(--yellow); }
 .blog-cover { margin: 0 auto 48px; max-width: calc(var(--wrap) + var(--gutter) * 2); }
 .blog-cover picture, .blog-cover img { width: 100%; aspect-ratio: 16 / 7; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow); }
 

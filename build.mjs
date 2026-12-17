@@ -147,10 +147,11 @@ function articleBody(a, author, articles) {
   </aside>` : '';
 
   return `<article class="blog-article">
-  <header class="blog-hero">
+  <header class="blog-hero has-img">
+    <div class="hero-media">${picture(a.image, a.imageAlt, { eager: true })}</div>
     <div class="wrap">
       <nav class="crumbs"><a href="index.html">${t('Accueil', 'Home')}</a><span>/</span><a href="blog.html">Blog</a><span>/</span><span>${esc(a.title)}</span></nav>
-      ${kicker(a.tags.slice(0, 2).join(' · '))}
+      ${kicker(a.tags.slice(0, 2).join(' · '), true)}
       <h1>${esc(a.title)}</h1>
       <p class="blog-lead">${esc(a.excerpt)}</p>
       <div class="blog-meta">
@@ -160,9 +161,6 @@ function articleBody(a, author, articles) {
       </div>
     </div>
   </header>
-  <div class="wrap blog-cover">
-    ${picture(a.image, a.imageAlt)}
-  </div>
   <div class="wrap blog-body">
     <nav class="blog-toc" aria-label="${t('Sommaire', 'Table of contents')}">
       <h2>${t('Sommaire', 'In this article')}</h2>
@@ -209,7 +207,7 @@ function buildPages() {
     active: 'group',
     image: 'inde-ceo-toiture-usine',
     title: t("Fabrication d'un panneau solaire en Inde : visite de l'usine DIEYE SOLAR", 'How a solar panel is made in India: DIEYE SOLAR factory visit'),
-    description: t("Visite en vidéo de l'usine partenaire de Dieye Solar Group en Inde : de la matière première au panneau fini. Panneau DIEYE SOLAR 630 W bifacial TOPCon G12R, garantie 30 ans.", 'Video tour of Dieye Solar Group’s partner factory in India: from raw material to finished panel. DIEYE SOLAR 630 W bifacial TOPCon G12R panel, 30-year warranty.'),
+    description: t("Visite en vidéo de l'usine partenaire de Dieye Solar Group en Inde : de la matière première au panneau fini. Panneau DIEYE SOLAR 630 W bifacial TOPCon G12R, garantie de performance 30 ans.", 'Video tour of Dieye Solar Group’s partner factory in India: from raw material to finished panel. DIEYE SOLAR 630 W bifacial TOPCon G12R panel, 30-year performance warranty.'),
     ld: indeLd(),
     body: indeBody({ pageHero }),
   });
@@ -227,7 +225,7 @@ function buildPages() {
     active: 'shop',
     image: 'video-dieye-solar-usine-inde-2',
     title: t('Panneau solaire DIEYE SOLAR 630 W bifacial TOPCon : fiche produit', 'DIEYE SOLAR 630 W bifacial TOPCon solar panel: product sheet'),
-    description: t('Fiche produit du panneau DIEYE SOLAR 630 W : bifacial, TOPCon, format G12R, garantie 30 ans, fabriqué dans l’usine partenaire de DSG en Inde. Fiche technique et devis sur WhatsApp.', 'DIEYE SOLAR 630 W panel product sheet: bifacial, TOPCon, G12R format, 30-year warranty, made at DSG’s partner factory in India. Datasheet and quote on WhatsApp.'),
+    description: t('Fiche produit du panneau DIEYE SOLAR 630 W : bifacial double verre, N-type TOPCon, format G12R, rendement 23,3 %, garantie produit 12 ans et performance 30 ans, fabriqué dans l’usine partenaire de DSG en Inde. Fiche technique et devis sur WhatsApp.', 'DIEYE SOLAR 630 W panel product sheet: bifacial dual glass, N-type TOPCon, G12R format, 23.3% efficiency, 12-year product and 30-year performance warranty, made at DSG’s partner factory in India. Datasheet and quote on WhatsApp.'),
     ld: faqPageJsonLd(productFaq().map(([q, a]) => ({ q, a }))),
     body: productBody({ pageHero }),
   });
@@ -940,11 +938,11 @@ Slogan : « ${company.slogan} »
 
 ## Marque DIEYE SOLAR et visite de l'usine en Inde
 
-Dieye Solar Group lance sa propre marque de panneaux, DIEYE SOLAR : 630 W, bifacial TOPCon, format G12R, garantie 30 ans. Visite vidéo de l'usine partenaire en Inde, de la matière première au panneau fini : ${company.url}/visite-usine-inde.html
+Dieye Solar Group lance sa propre marque de panneaux, DIEYE SOLAR : 630 W (modèle DSG-HG132N-630), bifacial TOPCon double verre, format G12R, rendement 23,3 %, garantie produit 12 ans et performance 30 ans. Visite vidéo de l'usine partenaire en Inde, de la matière première au panneau fini : ${company.url}/visite-usine-inde.html
 
 ## Boutique
 
-Le matériel que DSG installe (panneaux DIEYE SOLAR, Canadian Solar, Jinko, JA Solar ; onduleurs Deye, Sungrow ; batteries Dyness, Uhome, GSB), devis sur WhatsApp : ${company.url}/boutique.html — fiche du panneau DIEYE SOLAR 630 W : ${company.url}/panneau-dieye-solar-630w.html
+Le matériel que DSG installe (panneaux DIEYE SOLAR, Canadian Solar, Jinko, JA Solar ; onduleurs Deye, Sungrow ; batteries Dyness, Uhome, GSB, Deye, Felicity Solar), devis sur WhatsApp : ${company.url}/boutique.html — fiche du panneau DIEYE SOLAR 630 W : ${company.url}/panneau-dieye-solar-630w.html
 
 ## Réalisations phares
 

@@ -7,7 +7,7 @@ import { kicker, picture, ctaBand } from './components.mjs';
 // [nom, marque (logo), caractéristiques, chantier où il est installé [libellé, page]]
 const CATS = () => [
   { id: 'panneaux', title: t('Panneaux solaires', 'Solar panels'), img: 'boutique-panneaux', items: [
-    ['DIEYE SOLAR 630 W', null, t('Bifacial TOPCon · format G12R · garantie 30 ans · notre marque', 'Bifacial TOPCon · G12R format · 30-year warranty · our own brand'), [t('Fiche produit', 'Product sheet'), 'panneau-dieye-solar-630w.html']],
+    ['DIEYE SOLAR 630 W', null, t('Bifacial TOPCon · format G12R · rendement 23,3 % · garantie de performance 30 ans · notre marque', 'Bifacial TOPCon · G12R format · 23.3% efficiency · 30-year performance warranty · our own brand'), [t('Fiche produit', 'Product sheet'), 'panneau-dieye-solar-630w.html']],
     ['Canadian Solar 630 W', 'canadian-solar', t('Bifacial', 'Bifacial'), [t('Villa à la Somone', 'Villa in La Somone'), 'projet-villa-somone.html']],
     ['Canadian Solar 710 W', 'canadian-solar', t('Grande puissance', 'High power'), ['CASEM AFRICA, Thiès', 'projet-installation-solaire-casem-africa.html']],
     ['Jinko 620 W', 'jinko-solar', t('Panneau monocristallin', 'Monocrystalline panel'), [t('Maison à Grand Mbao', 'Home in Grand Mbao'), 'projet-installation-solaire-grand-mbao.html']],
@@ -26,6 +26,8 @@ const CATS = () => [
     ['Dyness 10 kWh', 'dyness', t('Batterie lithium, modules associables', 'Lithium battery, stackable modules'), [t('Villa à la Somone', 'Villa in La Somone'), 'projet-villa-somone.html']],
     ['Uhome 16 kWh', 'uhome', t('Batterie lithium grande capacité', 'High-capacity lithium battery'), [t('Maison à Grand Mbao', 'Home in Grand Mbao'), 'projet-installation-solaire-grand-mbao.html']],
     ['GSB 10 kWh', null, t('Batterie lithium', 'Lithium battery'), [t('Villa aux Mamelles', 'Villa in Les Mamelles'), 'projet-villa-mamelles.html']],
+    [t('Batteries Deye', 'Deye batteries'), 'deye', t('Batteries lithium compatibles avec les onduleurs hybrides Deye, capacités sur demande', 'Lithium batteries matched to Deye hybrid inverters, capacities on request'), null],
+    [t('Batteries Felicity Solar', 'Felicity Solar batteries'), 'felicity', t('Batteries lithium pour le résidentiel et le petit tertiaire, capacités sur demande', 'Lithium batteries for homes and small businesses, capacities on request'), null],
     ['Hober', 'hober', t('Références sur demande', 'References on request'), null],
   ] },
 ];

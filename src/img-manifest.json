@@ -167,6 +167,14 @@
 800
 ]
 },
+"inde-toiture-usine-large": {
+"w": 1920,
+"h": 1080,
+"v": [
+480,
+800
+]
+},
 "irrigation-collecteur": {
 "w": 675,
 "h": 1200,
@@ -352,6 +360,14 @@
 "onduleurs-mur": {
 "w": 1000,
 "h": 1334,
+"v": [
+480,
+800
+]
+},
+"panneaux-bifaciaux-illustration": {
+"w": 1600,
+"h": 900,
 "v": [
 480,
 800
