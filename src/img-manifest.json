@@ -91,6 +91,14 @@
 "h": 481,
 "v": []
 },
+"dsg-felicity-annonce": {
+"w": 1080,
+"h": 640,
+"v": [
+480,
+800
+]
+},
 "equipe-dsg": {
 "w": 1080,
 "h": 617,
@@ -523,6 +531,11 @@
 "v": []
 },
 "video-dieye-solar-usine-inde-2": {
+"w": 540,
+"h": 960,
+"v": []
+},
+"video-dsg-distributeur-felicity-solar": {
 "w": 540,
 "h": 960,
 "v": []

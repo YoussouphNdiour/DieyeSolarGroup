@@ -818,6 +818,14 @@ input[type='range'] { width: 100%; accent-color: var(--orange); height: 28px; }
 .shop-cat-head { display: grid; grid-template-columns: 220px 1fr; gap: 28px; align-items: center; margin-bottom: 24px; }
 .shop-cat-img { border-radius: 20px; overflow: hidden; aspect-ratio: 1; }
 .shop-cat-img img { width: 100%; height: 100%; object-fit: cover; }
+.shop-grid-3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.fel-announce { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); align-items: center; }
+.fel-video .vid { margin: 0; }
+.fel-info { list-style: none; display: grid; gap: 10px; margin: 20px 0 28px; padding: 0; font-weight: 600; color: var(--ink); }
+.fel-info li { display: flex; align-items: center; gap: 10px; }
+.fel-info .ico, .fel-info svg { color: var(--orange); }
+.fel-info a { color: inherit; text-decoration: none; }
+@media (max-width: 760px) { .fel-announce { grid-template-columns: 1fr; } .fel-video { max-width: 320px; } }
 .shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
 .shop-card { display: flex; flex-direction: column; gap: 10px; padding: 22px; border-radius: var(--radius); background: #fff; border: 1px solid var(--line); }
 .shop-card h3 { font-size: 19px; }

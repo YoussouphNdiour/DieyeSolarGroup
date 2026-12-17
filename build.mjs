@@ -1,5 +1,6 @@
 // Génère les pages HTML statiques : français dans public/, anglais dans public/en/ — usage : node build.mjs
 import { indeBody, indeLd, indeTeaser, indeFaq, productBody, productFaq } from './src/inde.mjs';
+import { felicityBody, felicityLd, felicityTeaser, FEL_PAGE } from './src/felicity.mjs';
 import { boutiqueBody } from './src/boutique.mjs';
 import { mkdirSync, readFileSync, writeFileSync, statSync } from 'node:fs';
 import { company, services, projects, fieldPhotos, academy, clips, lang, t, setLang } from './src/data.mjs';
@@ -199,7 +200,7 @@ function buildPages() {
       'Dieye Solar Group (DSG), groupe sénégalais basé à Thiès : centrales solaires, forage et pompage solaire, irrigation, électricité générale, BTP, SAV et maintenance. Centre de formation ProSolar Academy.',
       'Dieye Solar Group (DSG), a Senegalese group based in Thiès: solar plants, boreholes and solar pumping, irrigation, electrical work, construction, after-sales service and maintenance. ProSolar Academy training centre.'
     ),
-    body: [homeHero(), logoTicker(), servicesGrid(), approach(), hybridDay(), projectsCarousel(), videosSection(), indeTeaser(), academySection(), simulator(), stepsSection(), partnersSection(), ctaBand()].join('\n'),
+    body: [homeHero(), logoTicker(), servicesGrid(), approach(), hybridDay(), projectsCarousel(), videosSection(), felicityTeaser(), indeTeaser(), academySection(), simulator(), stepsSection(), partnersSection(), ctaBand()].join('\n'),
   });
 
   // Visite de l'usine partenaire en Inde (marque DIEYE SOLAR)
@@ -210,6 +211,16 @@ function buildPages() {
     description: t("Visite en vidéo de l'usine partenaire de Dieye Solar Group en Inde : de la matière première au panneau fini. Panneau DIEYE SOLAR 630 W bifacial TOPCon G12R, garantie de performance 30 ans.", 'Video tour of Dieye Solar Group’s partner factory in India: from raw material to finished panel. DIEYE SOLAR 630 W bifacial TOPCon G12R panel, 30-year performance warranty.'),
     ld: indeLd(),
     body: indeBody({ pageHero }),
+  });
+
+  // DSG représentant et distributeur officiel de Felicity Solar
+  add(FEL_PAGE, {
+    active: 'shop',
+    image: 'dsg-felicity-annonce',
+    title: t('Felicity Solar au Sénégal : DSG, distributeur officiel à Thiès', 'Felicity Solar in Senegal: DSG, official distributor in Thiès'),
+    description: t('Dieye Solar Group devient officiellement représentant et distributeur de Felicity Solar à Thiès : onduleurs, batteries lithium et solutions de stockage solaire. Devis sur WhatsApp, installation partout au Sénégal.', 'Dieye Solar Group officially becomes a Felicity Solar representative and distributor in Thiès: inverters, lithium batteries and solar storage solutions. Quotes on WhatsApp, installation anywhere in Senegal.'),
+    ld: felicityLd(),
+    body: felicityBody({ pageHero }),
   });
 
   // Boutique et fiche produit DIEYE SOLAR
@@ -942,7 +953,11 @@ Dieye Solar Group lance sa propre marque de panneaux, DIEYE SOLAR : 630 W (modè
 
 ## Boutique
 
-Le matériel que DSG installe (panneaux DIEYE SOLAR, Canadian Solar, Jinko, JA Solar ; onduleurs Deye, Sungrow ; batteries Dyness, Uhome, GSB, Deye, Felicity Solar), devis sur WhatsApp : ${company.url}/boutique.html — fiche du panneau DIEYE SOLAR 630 W : ${company.url}/panneau-dieye-solar-630w.html
+Le matériel que DSG installe (panneaux DIEYE SOLAR, Canadian Solar, Jinko, JA Solar ; onduleurs Deye, Sungrow ; batteries Dyness, Uhome, GSB, Deye, Felicity Solar)
+
+## Distributeur officiel Felicity Solar
+
+Dieye Solar Group SAS devient officiellement représentant et distributeur de Felicity Solar à Thiès (Grand Standing) : onduleurs, batteries lithium et solutions de stockage solaire. Annonce en vidéo : ${company.url}/${FEL_PAGE}, devis sur WhatsApp : ${company.url}/boutique.html — fiche du panneau DIEYE SOLAR 630 W : ${company.url}/panneau-dieye-solar-630w.html
 
 ## Réalisations phares
 

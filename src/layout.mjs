@@ -160,7 +160,7 @@ function footer() {
     </div>
     <div class="f-bottom">
       <p>© <span data-year>2026</span> ${company.legal}. ${t('Tous droits réservés.', 'All rights reserved.')}</p>
-      <ul><li><a href="groupe.html">${t('Le groupe', 'About us')}</a></li><li><a href="boutique.html">${t('Boutique', 'Shop')}</a></li><li><a href="visite-usine-inde.html">${t('Visite de l’usine en Inde', 'Factory visit in India')}</a></li><li><a href="prosolar-academy.html">ProSolar Academy</a></li><li><a href="mentions-legales.html">${t('Mentions légales', 'Legal notice')}</a></li><li><a href="contact.html">Contact</a></li></ul>
+      <ul><li><a href="groupe.html">${t('Le groupe', 'About us')}</a></li><li><a href="boutique.html">${t('Boutique', 'Shop')}</a></li><li><a href="distributeur-felicity-solar-thies.html">${t('Distributeur Felicity Solar', 'Felicity Solar distributor')}</a></li><li><a href="visite-usine-inde.html">${t('Visite de l’usine en Inde', 'Factory visit in India')}</a></li><li><a href="prosolar-academy.html">ProSolar Academy</a></li><li><a href="mentions-legales.html">${t('Mentions légales', 'Legal notice')}</a></li><li><a href="contact.html">Contact</a></li></ul>
     </div>
   </div>
 </footer>

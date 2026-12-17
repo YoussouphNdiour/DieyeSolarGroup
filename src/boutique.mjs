@@ -3,6 +3,9 @@
 import { t } from './data.mjs';
 import { icon, esc, waLink, asset, dimAttr } from './layout.mjs';
 import { kicker, picture, ctaBand } from './components.mjs';
+import { FEL_PAGE } from './felicity.mjs';
+
+const FEL = () => [t('Annonce officielle', 'Official announcement'), FEL_PAGE, t('Distributeur officiel :', 'Official distributor:')];
 
 // [nom, marque (logo), caractéristiques, chantier où il est installé [libellé, page]]
 const CATS = () => [
@@ -19,7 +22,8 @@ const CATS = () => [
     [t('Deye 20 kW hybride', 'Deye 20 kW hybrid'), 'deye', t('Pour les grandes villas et PME', 'For large villas and SMEs'), [t('Villa à la Somone', 'Villa in La Somone'), 'projet-villa-somone.html']],
     ['Sungrow 115 kW', null, t('Onduleur d’injection pour centrale industrielle', 'Grid-tie inverter for industrial plants'), [t('Centrale 1 MWc, Sandiara', '1 MWp plant, Sandiara'), 'projet-centrale-1mwc-sandiara.html']],
     ['Huawei · Solis · SMA · Victron', 'huawei', t('Références sur demande selon le projet', 'References on request for your project'), null],
-    ['Felicity Solar · Must · Livoltek', 'felicity', t('Onduleurs pour le résidentiel et le petit tertiaire', 'Inverters for homes and small businesses'), null],
+    [t('Onduleurs Felicity Solar', 'Felicity Solar inverters'), 'felicity', t('Onduleurs hybrides pour le résidentiel et le petit tertiaire, dont l’IVEM8048-II', 'Hybrid inverters for homes and small businesses, including the IVEM8048-II'), FEL()],
+    ['Must · Livoltek', null, t('Onduleurs pour le résidentiel et le petit tertiaire', 'Inverters for homes and small businesses'), null],
   ] },
   { id: 'batteries', title: t('Batteries lithium', 'Lithium batteries'), img: 'boutique-local-technique', items: [
     ['Dyness 5 kWh', 'dyness', t('Batterie lithium', 'Lithium battery'), ['CASEM AFRICA, Thiès', 'projet-installation-solaire-casem-africa.html']],
@@ -27,7 +31,7 @@ const CATS = () => [
     ['Uhome 16 kWh', 'uhome', t('Batterie lithium grande capacité', 'High-capacity lithium battery'), [t('Maison à Grand Mbao', 'Home in Grand Mbao'), 'projet-installation-solaire-grand-mbao.html']],
     ['GSB 10 kWh', null, t('Batterie lithium', 'Lithium battery'), [t('Villa aux Mamelles', 'Villa in Les Mamelles'), 'projet-villa-mamelles.html']],
     [t('Batteries Deye', 'Deye batteries'), 'deye', t('Batteries lithium compatibles avec les onduleurs hybrides Deye, capacités sur demande', 'Lithium batteries matched to Deye hybrid inverters, capacities on request'), null],
-    [t('Batteries Felicity Solar', 'Felicity Solar batteries'), 'felicity', t('Batteries lithium pour le résidentiel et le petit tertiaire, capacités sur demande', 'Lithium batteries for homes and small businesses, capacities on request'), null],
+    [t('Batteries Felicity Solar', 'Felicity Solar batteries'), 'felicity', t('Batteries lithium LiFePO4 et solutions de stockage, capacités sur demande', 'LiFePO4 lithium batteries and storage solutions, capacities on request'), FEL()],
     ['Hober', 'hober', t('Références sur demande', 'References on request'), null],
   ] },
 ];
@@ -40,7 +44,7 @@ const card = ([name, brand, desc, used]) => `<article class="shop-card" data-rev
   <div class="shop-logo">${logo(brand, name)}</div>
   <h3>${esc(name)}</h3>
   <p>${esc(desc)}</p>
-  ${used ? `<p class="shop-used">${icon('check')}<span>${t('Installé :', 'Installed:')} <a href="${used[1]}">${esc(used[0])}</a></span></p>` : ''}
+  ${used ? `<p class="shop-used">${icon('check')}<span>${used[2] || t('Installé :', 'Installed:')} <a href="${used[1]}">${esc(used[0])}</a></span></p>` : ''}
   <a class="btn btn-primary btn-sm" href="${waLink(t(`Bonjour DSG, je souhaite un devis pour : ${name}.`, `Hello DSG, I would like a quote for: ${name}.`))}" target="_blank" rel="noopener">${icon('chat')} ${t('Devis WhatsApp', 'WhatsApp quote')}</a>
 </article>`;
 

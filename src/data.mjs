@@ -420,6 +420,7 @@ const clipsFr = {
   'dieye-solar-usine-inde-1': { title: "Visite de l'usine en Inde : de la matière première au panneau (1/2)", duration: '5 min' },
   'dieye-solar-usine-inde-2': { title: "Visite de l'usine en Inde : de la matière première au panneau (2/2)", duration: '5 min 8 s' },
   'dieye-solar-toiture-usine-inde': { title: "Sur le toit de l'usine partenaire, en Inde", duration: '59 s' },
+  'dsg-distributeur-felicity-solar': { title: 'DSG devient représentant et distributeur de Felicity Solar', duration: '1 min 6 s' },
 };
 
 // ---------- Langue courante ----------
