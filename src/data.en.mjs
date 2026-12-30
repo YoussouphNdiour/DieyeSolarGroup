@@ -39,6 +39,30 @@ export const en = {
         ['Maintenance', 'Pump checks, panel cleaning, flow monitoring.'],
       ],
       audiences: ['Farms', 'Villages and communities', 'Livestock farming', 'Industrial sites'],
+      steps: [
+        ['Survey and siting', 'Daily water need, use, likely depth of the water table: we choose the borehole location with you.'],
+        ['Drilling and flow test', 'Our own teams drill and equip the borehole, then measure the available flow and the pumping water level.'],
+        ['Pump and solar drive', 'Submersible or surface pump and drive chosen for the flow, the lift and the solar power. We install Caprari and Lorentz pumps among others.'],
+        ['Solar array and wiring', 'Panels on structures, submersible cables, riser pipe, dry-run and surge protection.'],
+        ['Commissioning and follow-up', 'Tests, drive settings, handover to the operator, then maintenance.'],
+      ],
+      sizing: [
+        'Three figures size the system: the volume of water needed per day, the total lift (pumping water level, tank height and pipe losses) and sunshine, around 5 to 6 peak sun hours per day in Senegal.',
+        'Indicative example: lifting 30 m³ per day over 50 m takes about 4 kWh of hydraulic energy per day, i.e. a solar array of around 2 kWp once pump efficiency and a safety margin are included. Only the borehole flow test gives the right figures.',
+      ],
+      sizingLink: ['blog-pompage-solaire-agricole-senegal-dimensionnement-cout.html', 'Read our guide: sizing and cost of agricultural solar pumping'],
+      brands: [
+        ['Caprari', 'Submersible and surface pumps for boreholes, irrigation and water supply.'],
+        ['Lorentz', 'Pumps and drives designed for solar pumping.'],
+      ],
+      brandsNote: 'Other brands are possible depending on flow, depth and budget: we advise you after the survey.',
+      faq: [
+        ['Does DSG drill the borehole itself?', 'Yes. Our teams handle siting, drilling, borehole equipment and flow tests, then install the solar pump and panels. One contact from the borehole to the tap.'],
+        ['Submersible or surface pump?', 'A submersible pump goes down the borehole where the water is. A surface pump suits a shallow well, a pond, a tank or pressurising an irrigation network.'],
+        ['Do I need batteries?', 'Usually not: water is pumped during the day and stored in a pond, tank or water tower, which is cheaper and lasts longer than a battery. Backup (batteries or a generator) is only worth it if you must pump at night.'],
+        ['How much does a solar borehole cost?', 'The price depends on borehole depth, flow, the volume of water needed and the lift. We quote after the survey: ask on WhatsApp or through the contact form.'],
+        ['What maintenance is needed?', 'Clean the panels regularly, watch the flow, check the pump, cables and protections. DSG maintains the systems it installs.'],
+      ],
     },
     irrigation: {
       title: 'Irrigation systems',

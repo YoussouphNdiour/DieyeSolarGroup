@@ -54,6 +54,7 @@ export function felicityBody({ pageHero }) {
       <ul class="fel-info">
         <li>${icon('pin')}<span>Grand Standing, Thiès</span></li>
         <li>${icon('phone')}<a href="tel:+221786803131">+221 78 680 31 31</a></li>
+        <li>${icon('phone')}<a href="tel:+221784716924">+221 78 471 69 24</a></li>
       </ul>
       <div class="btn-row"><a class="btn btn-primary" href="${wa()}" target="_blank" rel="noopener">${icon('chat')} ${t('Devis WhatsApp', 'WhatsApp quote')}</a><a class="btn btn-outline" href="boutique.html">${t('Voir la boutique', 'See the shop')}</a></div>
     </div>

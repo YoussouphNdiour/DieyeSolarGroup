@@ -250,6 +250,7 @@ function buildPages() {
       image: s.image,
       title: s.title,
       description: t(`${s.title} au Sénégal par Dieye Solar Group (DSG) : ${s.short}`, `${s.title} in Senegal by Dieye Solar Group (DSG): ${s.short}`),
+      ...(s.faq ? { ld: faqPageJsonLd(s.faq.map(([q, a]) => ({ q, a }))) } : {}),
       body: `${pageHero({ kickerText: `${t('Activité', 'Service')} 0${i + 1}`, title: s.title, lead: s.lead, image: s.image, alt: s.imageAlt, crumbs: [[t('Activités', 'Services'), 'index.html#activites'], [s.title]] })}
 <section class="section">
   <div class="wrap svc-detail">
@@ -275,6 +276,32 @@ function buildPages() {
     ${gallery(s.gallery.map((g) => [g, t(`${s.title} : chantier DSG`, `${s.title}: DSG site`)]))}
   </div>
 </section>
+${s.steps ? `<section class="section steps-sec">
+  <div class="wrap">
+    <div class="section-head"><div>
+      ${kicker(t('De l’étude à l’eau', 'From survey to water'))}
+      <h2>${t('Votre forage solaire en cinq étapes.', 'Your solar borehole in five steps.')}</h2>
+    </div></div>
+    <ol class="steps">
+      ${s.steps.map(([h, d], i) => `<li data-reveal><span class="step-n">${i + 1}</span><h3>${h}</h3><p>${d}</p></li>`).join('')}
+    </ol>
+  </div>
+</section>` : ''}
+${s.sizing ? `<section class="section section-paper">
+  <div class="wrap svc-detail">
+    <div>
+      ${kicker(t('Dimensionnement', 'Sizing'))}
+      <h2>${t('Combien de panneaux pour mon pompage ?', 'How many panels for my pump?')}</h2>
+      ${s.sizing.map((x) => `<p class="section-intro">${x}</p>`).join('')}
+      ${s.sizingLink ? `<a class="link-arrow" href="${s.sizingLink[0]}">${s.sizingLink[1]} ${icon('arrow')}</a>` : ''}
+    </div>
+    ${s.brands ? `<aside class="card side-card">
+      <h3>${t('Marques que nous installons', 'Brands we install')}</h3>
+      <ul class="check-list">${s.brands.map(([b, d]) => `<li>${icon('check')}<span><strong>${b}</strong> : ${d}</span></li>`).join('')}</ul>
+      <p>${s.brandsNote || ''}</p>
+    </aside>` : ''}
+  </div>
+</section>` : ''}
 ${s.videos ? clipsSection(s.videos, { title: t('Le chantier en vidéo.', 'The site on video.') }) : ''}
 ${p ? `<section class="section${s.videos ? ' section-paper' : ''}">
   <div class="wrap feat-proj">
@@ -288,6 +315,13 @@ ${p ? `<section class="section${s.videos ? ' section-paper' : ''}">
   </div>
 </section>` : ''}
 ${s.slug === 'energie-solaire' ? hybridDay() + simulator() : ''}
+${s.faq ? `<section class="section">
+  <div class="wrap faq-wrap">
+    ${kicker('FAQ')}
+    <h2>${t('Vos questions sur le forage solaire.', 'Your questions about solar boreholes.')}</h2>
+    <div class="faq-items">${s.faq.map(([q, a], i) => `<details class="faq-item"${i === 0 ? ' open' : ''}><summary><span>${esc(q)}</span>${icon('chevron', 'faq-chev')}</summary><div class="faq-answer"><p>${a}</p></div></details>`).join('')}</div>
+  </div>
+</section>` : ''}
 <section class="section section-paper">
   <div class="wrap">
     ${kicker(t('Nos autres activités', 'Our other services'))}
@@ -659,6 +693,7 @@ ${ctaBand()}`,
     <aside class="contact-side">
       <ul class="contact-list">
         <li>${icon('phone')}<div><small>${t('Téléphone et WhatsApp', 'Phone and WhatsApp')}</small><a href="tel:${company.phoneHref}">${company.phone}</a></div></li>
+        <li>${icon('phone')}<div><small>${t('Téléphone', 'Phone')}</small><a href="tel:${company.phone2Href}">${company.phone2}</a></div></li>
         <li>${icon('mail')}<div><small>E-mail</small><a href="mailto:${company.email}">${company.email}</a></div></li>
         <li>${icon('pin')}<div><small>${t('Adresse', 'Address')}</small><span>${company.address}</span></div></li>
         <li>${icon('clock')}<div><small>${t('Horaires', 'Opening hours')}</small><span>${company.hours}</span></div></li>

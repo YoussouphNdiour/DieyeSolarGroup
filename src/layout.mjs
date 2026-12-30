@@ -152,6 +152,7 @@ function footer() {
         <h3>Contact</h3>
         <ul>
           <li>${icon('phone')}<a href="tel:${company.phoneHref}">${company.phone}</a></li>
+          <li>${icon('phone')}<a href="tel:${company.phone2Href}">${company.phone2}</a></li>
           <li>${icon('mail')}<a href="mailto:${company.email}">${company.email}</a></li>
           <li>${icon('pin')}<span>${company.address}</span></li>
           <li>${icon('clock')}<span>${company.hours}</span></li>
@@ -228,7 +229,7 @@ const localBusinessLd = () => ({
     })),
   },
   sameAs: [`${company.url}/groupe.html`, `${company.url}/prosolar-academy.html`],
-  contactPoint: [{ '@type': 'ContactPoint', telephone: company.phone, contactType: 'customer service', email: company.email, availableLanguage: ['French', 'English', 'Wolof'] }],
+  contactPoint: [{ '@type': 'ContactPoint', telephone: company.phone, contactType: 'customer service', email: company.email, availableLanguage: ['French', 'English', 'Wolof'] }, { '@type': 'ContactPoint', telephone: company.phone2, contactType: 'sales', availableLanguage: ['French', 'English', 'Wolof'] }],
 });
 
 // Course Schema pour ProSolar Academy

@@ -381,6 +381,7 @@ export function ctaBand() {
     </div>
     <ul class="cta-contacts">
       <li>${icon('phone')}<div><small>${t('Téléphone et WhatsApp', 'Phone and WhatsApp')}</small><a href="tel:${company.phoneHref}">${company.phone}</a></div></li>
+      <li>${icon('phone')}<div><small>${t('Téléphone', 'Phone')}</small><a href="tel:${company.phone2Href}">${company.phone2}</a></div></li>
       <li>${icon('mail')}<div><small>E-mail</small><a href="mailto:${company.email}">${company.email}</a></div></li>
       <li>${icon('pin')}<div><small>${t('Adresse', 'Address')}</small><span>${company.address}</span></div></li>
       <li>${icon('clock')}<div><small>${t('Horaires', 'Opening hours')}</small><span>${company.hours}</span></div></li>
