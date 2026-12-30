@@ -393,6 +393,7 @@ const partnersFr = {
     ['senelec', 'Senelec'],
     ['aner', 'ANER'],
     ['isep-thies', 'ISEP Thiès'],
+    ['ambassade-etats-unis-dakar', 'Ambassade des États-Unis à Dakar'],
   ],
   brands: [
     ['jinko-solar', 'Jinko Solar'],

@@ -286,6 +286,7 @@ export const en = {
 
   partnerNames: {
     'terranga-farms': 'Terranga Farms Senegal',
+    'ambassade-etats-unis-dakar': 'U.S. Embassy in Dakar',
   },
 
   academy: {
