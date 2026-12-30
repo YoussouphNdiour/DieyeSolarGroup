@@ -167,7 +167,31 @@
 800
 ]
 },
+"inde-centrale-onduleurs-havells": {
+"w": 1400,
+"h": 1050,
+"v": [
+480,
+800
+]
+},
 "inde-ceo-toiture-usine": {
+"w": 1050,
+"h": 1400,
+"v": [
+480,
+800
+]
+},
+"inde-dg-ligne-assemblage": {
+"w": 1050,
+"h": 1400,
+"v": [
+480,
+800
+]
+},
+"inde-dg-machine-layup-slr": {
 "w": 1050,
 "h": 1400,
 "v": [

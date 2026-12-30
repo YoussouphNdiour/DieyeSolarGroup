@@ -80,6 +80,7 @@ const servicesFr = [
     brands: [
       ['Caprari', 'Pompes immergées et de surface pour forages, irrigation et adduction d\'eau.'],
       ['Lorentz', 'Pompes et variateurs conçus pour le pompage solaire.'],
+      ['Hober', 'Variateurs solaires qui alimentent la pompe depuis les panneaux. Pompes solaires Hober de 2,2, 5,5, 7,5 et 11 kW.'],
     ],
     brandsNote: "D'autres marques sont possibles selon le débit, la profondeur et le budget : nous vous conseillons après l'étude.",
     faq: [
@@ -167,6 +168,28 @@ const servicesFr = [
 ];
 
 const projectsFr = [
+  {
+    slug: 'centrale-1-3mwc-kishangarh-inde',
+    title: 'Centrale solaire de 1,3\u00a0MWc à Kishangarh, en Inde',
+    shortTitle: 'Centrale de 1,3\u00a0MWc en Inde',
+    place: 'Kishangarh, Rajasthan (Inde)',
+    year: 2026,
+    category: 'Industrie',
+    figure: '1,3',
+    unit: 'MWc',
+    summary: "1 312,5 kWc : 2 100 panneaux de 625 Wc et 8 onduleurs Havells de 125 kW, installés et mis en service sur le site de l'usine SLR Solar.",
+    image: 'inde-ceo-toiture-usine',
+    gallery: ['inde-centrale-onduleurs-havells', 'inde-toiture-usine-large', 'inde-dg-machine-layup-slr'],
+    specs: [
+      ['Puissance', '1 312,5 kWc'],
+      ['Panneaux', '2 100 × 625 Wc SLR Solar'],
+      ['Onduleurs', '8 × Havells 125 kW (1 MW)'],
+      ['Supervision', 'Meteocontrol, compteur et pyranomètre'],
+    ],
+    challenge: "SLR Solar, fabricant de panneaux solaires à Kishangarh (Rajasthan, Inde), voulait une centrale photovoltaïque sur le site de son usine.",
+    solution: "Dieye Solar Group a installé et raccordé 2 100 panneaux SLR Solar de 625 Wc, fourni et posé les armoires de protection DC et AC, installé, raccordé, configuré et mis en service 8 onduleurs Havells de 125 kW, posé le compteur de facturation et le pyranomètre, et configuré le système de communication Meteocontrol pour la supervision de la centrale.",
+    result: "Après les essais techniques et la vérification des performances, la centrale de 1 312,5 kWc a été mise en service. SLR Solar a délivré à Dieye Solar Group une attestation de fin d'installation le 27 novembre 2026.",
+  },
   {
     slug: 'centrale-1mwc-sandiara',
     title: 'Centrale solaire photovoltaïque de 1\u00a0MWc à Sandiara',

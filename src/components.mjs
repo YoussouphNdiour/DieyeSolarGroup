@@ -21,7 +21,7 @@ export const ctaButtons = (secondary = { label: t('Nos réalisations', 'Our proj
 
 export function homeHero() {
   const stats = [
-    ['1', t('MWc', 'MWp'), t('notre plus grande centrale, à Sandiara', 'our largest plant, in Sandiara')],
+    ['1', t('MWc', 'MWp'), t('notre plus grande centrale au Sénégal, à Sandiara', 'our largest plant in Senegal, in Sandiara')],
     ['100', '%', t("d'autonomie pour l'usine de Sandiara", 'autonomy for the Sandiara factory')],
     ['20', t('ans', 'years'), t('de durée de vie, pour un retour sur investissement en 3 ans', 'lifespan, with a 3-year return on investment')],
     ['6', t('métiers', 'services'), t("de l'énergie à la maintenance, un seul groupe", 'from energy to maintenance, one group')],

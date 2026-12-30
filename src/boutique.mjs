@@ -28,20 +28,30 @@ const CATS = () => [
   { id: 'batteries', title: t('Batteries lithium', 'Lithium batteries'), img: 'boutique-local-technique', items: [
     ['Dyness 5 kWh', 'dyness', t('Batterie lithium', 'Lithium battery'), ['CASEM AFRICA, Thiès', 'projet-installation-solaire-casem-africa.html']],
     ['Dyness 10 kWh', 'dyness', t('Batterie lithium, modules associables', 'Lithium battery, stackable modules'), [t('Villa à la Somone', 'Villa in La Somone'), 'projet-villa-somone.html']],
+    ['Dyness 16 kWh', 'dyness', t('Batterie lithium grande capacité', 'High-capacity lithium battery'), null],
+    ['Uhome 5 kWh', 'uhome', t('Batterie lithium', 'Lithium battery'), null],
+    ['Uhome 10 kWh', 'uhome', t('Batterie lithium', 'Lithium battery'), null],
     ['Uhome 16 kWh', 'uhome', t('Batterie lithium grande capacité', 'High-capacity lithium battery'), [t('Maison à Grand Mbao', 'Home in Grand Mbao'), 'projet-installation-solaire-grand-mbao.html']],
     ['GSB 10 kWh', null, t('Batterie lithium', 'Lithium battery'), [t('Villa aux Mamelles', 'Villa in Les Mamelles'), 'projet-villa-mamelles.html']],
     [t('Batteries Deye', 'Deye batteries'), 'deye', t('Batteries lithium compatibles avec les onduleurs hybrides Deye, capacités sur demande', 'Lithium batteries matched to Deye hybrid inverters, capacities on request'), null],
     [t('Batteries Felicity Solar', 'Felicity Solar batteries'), 'felicity', t('Batteries lithium LiFePO4 et solutions de stockage, capacités sur demande', 'LiFePO4 lithium batteries and storage solutions, capacities on request'), FEL()],
-    ['Hober', 'hober', t('Références sur demande', 'References on request'), null],
+  ] },
+  { id: 'pompage', title: t('Pompage solaire', 'Solar pumping'), img: 'forage-eau', items: [
+    [t('Variateur solaire Hober', 'Hober solar pump drive'), 'hober', t('Variateur qui alimente la pompe directement depuis les panneaux solaires', 'Drive that powers the pump directly from the solar panels'), null],
+    [t('Pompe solaire Hober 2,2 kW', 'Hober 2.2 kW solar pump'), 'hober', t('Pour forage, avec variateur solaire Hober. Débit et hauteur selon l’étude.', 'For boreholes, with a Hober solar drive. Flow and head set by the survey.'), null, t('2,2 kW', '2.2 kW')],
+    [t('Pompe solaire Hober 5,5 kW', 'Hober 5.5 kW solar pump'), 'hober', t('Pour forage, avec variateur solaire Hober. Débit et hauteur selon l’étude.', 'For boreholes, with a Hober solar drive. Flow and head set by the survey.'), null, t('5,5 kW', '5.5 kW')],
+    [t('Pompe solaire Hober 7,5 kW', 'Hober 7.5 kW solar pump'), 'hober', t('Pour forage, avec variateur solaire Hober. Débit et hauteur selon l’étude.', 'For boreholes, with a Hober solar drive. Flow and head set by the survey.'), null, t('7,5 kW', '7.5 kW')],
+    [t('Pompe solaire Hober 11 kW', 'Hober 11 kW solar pump'), 'hober', t('Pour forage, avec variateur solaire Hober. Débit et hauteur selon l’étude.', 'For boreholes, with a Hober solar drive. Flow and head set by the survey.'), null, t('11 kW', '11 kW')],
+    ['Caprari · Lorentz', null, t('Pompes immergées et de surface, modèle choisi après l’étude du forage', 'Submersible and surface pumps, model chosen after the borehole survey'), null, 'Caprari · Lorentz'],
   ] },
 ];
 
-const logo = (slug, name) => slug
+const logo = (slug, name, word) => slug
   ? `<img src="${asset(`logos/${slug}.webp`)}" alt="${esc(name)}"${dimAttr(`logos/${slug}.webp`)} loading="lazy">`
-  : `<span class="shop-word">${esc(name.split(' ')[0])}</span>`;
+  : `<span class="shop-word">${esc(word || name.split(' ')[0])}</span>`;
 
-const card = ([name, brand, desc, used]) => `<article class="shop-card" data-reveal>
-  <div class="shop-logo">${logo(brand, name)}</div>
+const card = ([name, brand, desc, used, word]) => `<article class="shop-card" data-reveal>
+  <div class="shop-logo">${logo(brand, name, word)}</div>
   <h3>${esc(name)}</h3>
   <p>${esc(desc)}</p>
   ${used ? `<p class="shop-used">${icon('check')}<span>${used[2] || t('Installé :', 'Installed:')} <a href="${used[1]}">${esc(used[0])}</a></span></p>` : ''}
@@ -50,7 +60,7 @@ const card = ([name, brand, desc, used]) => `<article class="shop-card" data-rev
 
 export function boutiqueBody({ pageHero }) {
   const cats = CATS();
-  return `${pageHero({ kickerText: t('Boutique', 'Shop'), title: t('Le matériel que nous installons.', 'The equipment we install.'), lead: t("Panneaux, onduleurs et batteries : les références que Dieye Solar Group pose sur ses chantiers, de la villa à la centrale de 1 MWc. Pas de prix en ligne : demandez votre devis sur WhatsApp, réponse avec disponibilité et conditions.", 'Panels, inverters and batteries: the references Dieye Solar Group installs on its sites, from villas to a 1 MWp plant. No online prices: request your quote on WhatsApp, with availability and terms in the reply.'), image: 'boutique-showroom', alt: t("Image d'illustration : showroom de matériel solaire", 'Illustrative image: solar equipment showroom'), crumbs: [[t('Boutique', 'Shop')]] })}
+  return `${pageHero({ kickerText: t('Boutique', 'Shop'), title: t('Le matériel que nous installons.', 'The equipment we install.'), lead: t("Panneaux, onduleurs, batteries et pompage solaire : les références que Dieye Solar Group pose sur ses chantiers, de la villa à la centrale de 1 MWc. Pas de prix en ligne : demandez votre devis sur WhatsApp, réponse avec disponibilité et conditions.", 'Panels, inverters, batteries and solar pumping: the references Dieye Solar Group installs on its sites, from villas to a 1 MWp plant. No online prices: request your quote on WhatsApp, with availability and terms in the reply.'), image: 'boutique-showroom', alt: t("Image d'illustration : showroom de matériel solaire", 'Illustrative image: solar equipment showroom'), crumbs: [[t('Boutique', 'Shop')]] })}
 <section class="section">
   <div class="wrap">
     <nav class="shop-nav" aria-label="${t('Catégories', 'Categories')}">${cats.map((c) => `<a href="#${c.id}">${c.title}</a>`).join('')}</nav>

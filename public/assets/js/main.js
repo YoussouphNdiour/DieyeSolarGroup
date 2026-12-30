@@ -221,6 +221,11 @@ Je souhaite une étude gratuite.`;
     const need = $('#q-need', form);
     const pre = new URLSearchParams(location.search).get('besoin');
     if (pre && [...need.options].some((o) => o.value === pre)) need.value = pre;
+    const water = $('[data-water]', form);
+    const WATER = ['forage-pompage-solaire', 'devis-forage', 'pompage-solaire', 'irrigation'];
+    const toggleWater = () => { if (water) water.hidden = !WATER.includes(need.value); };
+    need.addEventListener('change', toggleWater);
+    toggleWater();
     const err = $('.form-error', form);
     let via = 'whatsapp';
     $$('button[type="submit"]', form).forEach((b) => b.addEventListener('click', () => { via = b.dataset.via; }));
@@ -238,6 +243,11 @@ Je souhaite une étude gratuite.`;
       if (!ok) { required.find((f) => f.getAttribute('aria-invalid') === 'true').focus(); return; }
 
       const d = Object.fromEntries(new FormData(form));
+      const w = water && !water.hidden ? [
+        [L("Usage de l'eau", 'Water use'), d.usage], [L("Point d'eau", 'Water source'), d.source],
+        [L('Besoin en eau', 'Water needed'), d.debit && `${d.debit} m³/${L('jour', 'day')}`], [L('Profondeur connue', 'Known depth'), d.prof && `${d.prof} m`],
+      ].filter(([, v]) => v).map(([k, v]) => `${k}${EN ? ':' : ' :'} ${v}`).join('\n') : '';
+      d.message = w ? `${w}\n\n${d.message}` : d.message;
       const needLabel = need.options[need.selectedIndex].text;
       const subject = `${L('Demande de devis', 'Quote request')} – ${needLabel}`;
       const body = EN

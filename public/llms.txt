@@ -24,7 +24,7 @@ Dieye Solar Group lance sa propre marque de panneaux, DIEYE SOLAR : 630 W (modè
 
 ## Boutique
 
-Le matériel que DSG installe (panneaux DIEYE SOLAR, Canadian Solar, Jinko, JA Solar ; onduleurs Deye, Sungrow ; batteries Dyness, Uhome, GSB, Deye, Felicity Solar)
+Le matériel que DSG installe (panneaux DIEYE SOLAR, Canadian Solar, Jinko, JA Solar ; onduleurs Deye, Sungrow ; batteries Dyness, Uhome, GSB, Deye, Felicity Solar ; pompage solaire : variateurs et pompes solaires Hober de 2,2 à 11 kW, Caprari, Lorentz)
 
 ## Distributeur officiel Felicity Solar
 
@@ -32,6 +32,7 @@ Dieye Solar Group SAS devient officiellement représentant et distributeur de Fe
 
 ## Réalisations phares
 
+- **Centrale de 1,3 MWc à Kishangarh, Inde** (2026) : 1 312,5 kWc, 2 100 panneaux SLR Solar de 625 Wc, 8 onduleurs Havells de 125 kW, supervision Meteocontrol, installée et mise en service sur le site de l'usine SLR Solar (attestation de fin d'installation du 27 novembre 2026) : https://www.dsg.sn/projet-centrale-1-3mwc-kishangarh-inde.html
 - **Centrale de 1 MWc à Sandiara** (2026) : 7 onduleurs Sungrow 115 kW, injection directe, 100 % des besoins journaliers d'une usine agro-industrielle.
 - **Chambres froides solaires de Sandiara** (2026) : 35,5 kWc, 60 kWh de stockage, ombrière métallique sur deux conteneurs frigorifiques.
 - **Mosquée Abdoulaye Diop à Thiès** (2025) : 28,32 kWc, 40 kWh de batteries, 70 % d'autonomie, 600 000 FCFA d'économies/mois.

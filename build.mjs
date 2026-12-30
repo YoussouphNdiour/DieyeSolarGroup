@@ -228,7 +228,7 @@ function buildPages() {
     active: 'shop',
     image: 'boutique-showroom',
     title: t('Boutique : panneaux, onduleurs et batteries solaires', 'Shop: solar panels, inverters and batteries'),
-    description: t("Boutique Dieye Solar Group : panneaux DIEYE SOLAR, Canadian Solar, Jinko, JA Solar, onduleurs Deye, Sungrow, Huawei, batteries Dyness, Uhome. Le matériel que nous installons, devis sur WhatsApp.", 'Dieye Solar Group shop: DIEYE SOLAR, Canadian Solar, Jinko and JA Solar panels, Deye, Sungrow and Huawei inverters, Dyness and Uhome batteries. The equipment we install, quotes on WhatsApp.'),
+    description: t("Boutique Dieye Solar Group : panneaux DIEYE SOLAR, Canadian Solar, Jinko, JA Solar, onduleurs Deye, Sungrow, Huawei, batteries Dyness, Uhome, pompes solaires et variateurs Hober. Le matériel que nous installons, devis sur WhatsApp.", 'Dieye Solar Group shop: DIEYE SOLAR, Canadian Solar, Jinko and JA Solar panels, Deye, Sungrow and Huawei inverters, Dyness and Uhome batteries, solar pumps and Hober drives. The equipment we install, quotes on WhatsApp.'),
     ld: breadcrumbJsonLd([{ name: t('Accueil', 'Home'), url: `${company.url}${lang === 'en' ? '/en' : ''}/` }, { name: t('Boutique', 'Shop'), url: `${company.url}${lang === 'en' ? '/en' : ''}/boutique.html` }]),
     body: boutiqueBody({ pageHero }),
   });
@@ -264,7 +264,10 @@ function buildPages() {
     <aside class="card side-card">
       <h3>${t('Pour qui ?', 'Who is it for?')}</h3>
       <ul class="check-list">${s.audiences.map((a) => `<li>${icon('check')}${a}</li>`).join('')}</ul>
-      <a class="btn btn-primary btn-block" href="contact.html?besoin=${s.slug}#devis">${t('Demander un devis', 'Request a quote')} ${icon('arrow')}</a>
+      ${s.slug === 'forage-pompage-solaire'
+        ? `<a class="btn btn-primary btn-block" href="contact.html?besoin=devis-forage#devis">${t('Devis pour un forage', 'Borehole quote')} ${icon('arrow')}</a>
+      <a class="btn btn-outline btn-block" href="contact.html?besoin=pompage-solaire#devis">${t('Demande de pompage solaire', 'Solar pumping request')}</a>`
+        : `<a class="btn btn-primary btn-block" href="contact.html?besoin=${s.slug}#devis">${t('Demander un devis', 'Request a quote')} ${icon('arrow')}</a>`}
       <a class="btn btn-outline btn-block" href="${waLink(t(`Bonjour DSG, je suis intéressé(e) par : ${s.title}.`, `Hello DSG, I am interested in: ${s.title}.`))}" target="_blank" rel="noopener">${icon('chat')} WhatsApp</a>
     </aside>
   </div>
@@ -678,9 +681,17 @@ ${ctaBand()}`,
         <div class="field f-full"><label for="q-need">${t('Votre besoin', 'What you need')} *</label>
           <select id="q-need" name="need" required>
             ${services.map((s) => `<option value="${s.slug}">${esc(s.title)}</option>`).join('')}
+            <option value="devis-forage">${t('Devis pour un forage', 'Borehole quote')}</option>
+            <option value="pompage-solaire">${t('Demande de pompage solaire', 'Solar pumping request')}</option>
             <option value="prosolar-academy">${t('Formation ProSolar Academy', 'ProSolar Academy training')}</option>
             <option value="autre">${t('Autre / je ne sais pas encore', "Other / I'm not sure yet")}</option>
           </select>
+        </div>
+        <div class="f-full f-grid" data-water hidden>
+          <div class="field"><label for="q-usage">${t("Usage de l'eau", 'Water use')}</label><select id="q-usage" name="usage"><option value="">${t('Choisir…', 'Select…')}</option>${t(['Irrigation', 'Eau potable', 'Élevage', 'Usage industriel', 'Autre'], ['Irrigation', 'Drinking water', 'Livestock', 'Industrial use', 'Other']).map((v) => `<option>${v}</option>`).join('')}</select></div>
+          <div class="field"><label for="q-source">${t('Point d’eau', 'Water source')}</label><select id="q-source" name="source"><option value="">${t('Choisir…', 'Select…')}</option>${t(['Forage à créer', 'Forage existant', 'Puits, mare ou bassin'], ['Borehole to drill', 'Existing borehole', 'Well, pond or basin']).map((v) => `<option>${v}</option>`).join('')}</select></div>
+          <div class="field"><label for="q-debit">${t("Besoin en eau (m³ par jour)", 'Water needed (m³ per day)')}</label><input id="q-debit" name="debit" inputmode="decimal" placeholder="${t('ex. 20', 'e.g. 20')}"></div>
+          <div class="field"><label for="q-prof">${t('Profondeur connue (m)', 'Known depth (m)')}</label><input id="q-prof" name="prof" inputmode="decimal" placeholder="${t('si vous la connaissez', 'if you know it')}"></div>
         </div>
         <div class="field f-full"><label for="q-msg">${t('Votre message', 'Your message')} *</label><textarea id="q-msg" name="message" rows="5" placeholder="${t('Type de site, facture mensuelle, coupures, débit souhaité…', 'Type of site, monthly bill, power cuts, required flow rate…')}" required></textarea></div>
       </div>
@@ -988,7 +999,7 @@ Dieye Solar Group lance sa propre marque de panneaux, DIEYE SOLAR : 630 W (modè
 
 ## Boutique
 
-Le matériel que DSG installe (panneaux DIEYE SOLAR, Canadian Solar, Jinko, JA Solar ; onduleurs Deye, Sungrow ; batteries Dyness, Uhome, GSB, Deye, Felicity Solar)
+Le matériel que DSG installe (panneaux DIEYE SOLAR, Canadian Solar, Jinko, JA Solar ; onduleurs Deye, Sungrow ; batteries Dyness, Uhome, GSB, Deye, Felicity Solar ; pompage solaire : variateurs et pompes solaires Hober de 2,2 à 11 kW, Caprari, Lorentz)
 
 ## Distributeur officiel Felicity Solar
 
@@ -996,6 +1007,7 @@ Dieye Solar Group SAS devient officiellement représentant et distributeur de Fe
 
 ## Réalisations phares
 
+- **Centrale de 1,3 MWc à Kishangarh, Inde** (2026) : 1 312,5 kWc, 2 100 panneaux SLR Solar de 625 Wc, 8 onduleurs Havells de 125 kW, supervision Meteocontrol, installée et mise en service sur le site de l'usine SLR Solar (attestation de fin d'installation du 27 novembre 2026) : ${company.url}/projet-centrale-1-3mwc-kishangarh-inde.html
 - **Centrale de 1 MWc à Sandiara** (2026) : 7 onduleurs Sungrow 115 kW, injection directe, 100 % des besoins journaliers d'une usine agro-industrielle.
 - **Chambres froides solaires de Sandiara** (2026) : 35,5 kWc, 60 kWh de stockage, ombrière métallique sur deux conteneurs frigorifiques.
 - **Mosquée Abdoulaye Diop à Thiès** (2025) : 28,32 kWc, 40 kWh de batteries, 70 % d'autonomie, 600 000 FCFA d'économies/mois.

@@ -2,7 +2,7 @@
 // Faits : usine partenaire en Inde, lancement de la marque DIEYE SOLAR, panneau 630 W bifacial TOPCon G12R, garantie produit 12 ans / performance 30 ans (fiche technique DSG-HG132N, déc. 2026).
 import { company, t, lang } from './data.mjs';
 import { icon, esc, waLink, asset } from './layout.mjs';
-import { kicker, picture, clipsSection, ctaBand } from './components.mjs';
+import { kicker, picture, clipsSection, ctaBand, gallery } from './components.mjs';
 
 const faqGroups = (groups) => groups.map((g) => `<section class="faq-group"><h2>${esc(g.title)}</h2><div class="faq-items">${g.items.map(([q, a], i) => `<details class="faq-item"${i === 0 ? ' open' : ''}><summary><span>${esc(q)}</span>${icon('chevron', 'faq-chev')}</summary><div class="faq-answer"><p>${esc(a)}</p></div></details>`).join('')}</div></section>`).join('');
 
@@ -42,7 +42,7 @@ export function indeBody({ pageHero }) {
   return `${pageHero({ kickerText: t('DIEYE SOLAR', 'DIEYE SOLAR'), title: t("Dans les coulisses de la fabrication d'un panneau solaire en Inde.", 'Behind the scenes of making a solar panel in India.'), lead: t("Comment fabrique-t-on un panneau solaire ? Dieye Solar Group vous emmène dans son usine partenaire en Inde, de la matière première au produit fini.", 'How is a solar panel made? Dieye Solar Group takes you inside its partner factory in India, from raw material to finished product.'), image: 'inde-toiture-usine-large', alt: t("Le dirigeant de Dieye Solar Group sur la toiture solaire de l'usine partenaire en Inde", 'The head of Dieye Solar Group on the solar roof of the partner factory in India'), crumbs: [[t('Le groupe', 'About us'), 'groupe.html'], [t('Visite en Inde', 'Visit to India')]], actions: false })}
 <section class="section">
   <div class="wrap brand-feature">
-    <div class="bf-photo" data-reveal>${picture('inde-ceo-toiture-usine', t("Le PDG de Dieye Solar Group sur la toiture de l'usine partenaire en Inde", 'The CEO of Dieye Solar Group on the roof of the partner factory in India'), { eager: true })}</div>
+    <div class="bf-photo" data-reveal>${picture('inde-dg-ligne-assemblage', t("Le PDG de Dieye Solar Group devant une ligne d'assemblage de panneaux solaires, dans l'usine partenaire en Inde", 'The CEO of Dieye Solar Group by a solar panel assembly line, in the partner factory in India'), { eager: true })}</div>
     <div data-reveal>
       ${kicker(t('Le panneau DIEYE SOLAR', 'The DIEYE SOLAR panel'))}
       <h2>${t('Une nouvelle étape pour le groupe.', 'A new step for the group.')}</h2>
@@ -55,6 +55,17 @@ export function indeBody({ pageHero }) {
 ${clipsSection(INDE_CLIPS, { kickerText: t('En vidéo', 'On video'), title: t("La visite de l'usine, en images.", 'The factory visit, on video.'), paper: true })}
 <section class="section">
   <div class="wrap">
+    ${kicker(t('En images', 'In pictures'))}
+    <h2>${t("Dans l'usine et sur sa centrale.", 'Inside the factory and at its solar plant.')}</h2>
+    ${gallery([
+      ['inde-dg-machine-layup-slr', t("Le PDG de Dieye Solar Group devant la machine de mise en place des cellules (layup) de l'usine SLR Solar", 'The CEO of Dieye Solar Group by the cell layup machine at the SLR Solar factory')],
+      ['inde-centrale-onduleurs-havells', t("Le PDG de Dieye Solar Group devant les onduleurs Havells de la centrale de 1,3 MWc installée par DSG sur le site de l'usine", 'The CEO of Dieye Solar Group by the Havells inverters of the 1.3 MWp plant installed by DSG at the factory site')],
+    ])}
+    <p class="fineprint">${t("Sur le site de l'usine, à Kishangarh (Rajasthan), Dieye Solar Group a aussi installé et mis en service une centrale solaire de 1,3 MWc :", 'At the factory site in Kishangarh (Rajasthan), Dieye Solar Group also installed and commissioned a 1.3 MWp solar plant:')} <a href="projet-centrale-1-3mwc-kishangarh-inde.html">${t('voir la réalisation', 'see the project')}</a>.</p>
+  </div>
+</section>
+<section class="section section-paper">
+  <div class="wrap">
     ${kicker(t('Pourquoi aller voir', 'Why go and see'))}
     <h2>${t('Voir la fabrication de ses propres yeux.', 'Seeing manufacturing first-hand.')}</h2>
     <ul class="check-list">
@@ -64,7 +75,7 @@ ${clipsSection(INDE_CLIPS, { kickerText: t('En vidéo', 'On video'), title: t("L
     </ul>
   </div>
 </section>
-<section class="section section-paper">
+<section class="section">
   <div class="wrap faq-wrap">${faqGroups([{ title: t('DIEYE SOLAR : vos questions', 'DIEYE SOLAR: your questions'), items: indeFaq() }])}
     <p class="fineprint">${t('Voir aussi :', 'See also:')} <a href="energie-solaire.html">${t('énergie solaire', 'solar energy')}</a> · <a href="groupe.html">${t('le groupe', 'about us')}</a> · <a href="realisations.html">${t('réalisations', 'projects')}</a></p>
   </div>

@@ -54,6 +54,7 @@ export const en = {
       brands: [
         ['Caprari', 'Submersible and surface pumps for boreholes, irrigation and water supply.'],
         ['Lorentz', 'Pumps and drives designed for solar pumping.'],
+        ['Hober', 'Solar drives that power the pump from the panels. Hober solar pumps of 2.2, 5.5, 7.5 and 11 kW.'],
       ],
       brandsNote: 'Other brands are possible depending on flow, depth and budget: we advise you after the survey.',
       faq: [
@@ -119,6 +120,24 @@ export const en = {
   },
 
   projects: {
+    'centrale-1-3mwc-kishangarh-inde': {
+      title: '1.3 MWp solar plant in Kishangarh, India',
+      shortTitle: '1.3 MWp plant in India',
+      place: 'Kishangarh, Rajasthan (India)',
+      category: 'Industry',
+      figure: '1.3',
+      unit: 'MWp',
+      summary: '1,312.5 kWp: 2,100 panels of 625 Wp and 8 Havells 125 kW inverters, installed and commissioned at the SLR Solar factory site.',
+      specs: [
+        ['Capacity', '1,312.5 kWp'],
+        ['Panels', '2,100 × 625 Wp SLR Solar'],
+        ['Inverters', '8 × Havells 125 kW (1 MW)'],
+        ['Monitoring', 'Meteocontrol, meter and pyranometer'],
+      ],
+      challenge: 'SLR Solar, a solar panel manufacturer in Kishangarh (Rajasthan, India), wanted a photovoltaic plant at its factory site.',
+      solution: 'Dieye Solar Group installed and connected 2,100 SLR Solar 625 Wp panels, supplied and installed the DC and AC protection cabinets, installed, connected, configured and commissioned 8 Havells 125 kW inverters, installed the billing meter and the pyranometer, and configured the Meteocontrol communication system for plant monitoring.',
+      result: 'After technical testing and performance verification, the 1,312.5 kWp plant was commissioned. SLR Solar issued Dieye Solar Group an installation completion certificate on 27 November 2026.',
+    },
     'centrale-1mwc-sandiara': {
       title: '1 MWp solar photovoltaic plant in Sandiara',
       shortTitle: '1 MWp plant in Sandiara',

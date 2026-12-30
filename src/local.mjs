@@ -13,7 +13,7 @@ export const citiesFr = [
     excerpt: "Thiès est la ville où est né Dieye Solar Group. Villas, mosquées, ateliers, écoles et exploitations agricoles de toute la région bénéficient de visites rapides et d'un SAV en 24 heures.",
     image: 'equipe-dsg',
     imageAlt: "L'équipe de Dieye Solar Group sur un chantier à Thiès",
-    hook: "Dieye Solar Group est basé à Thiès depuis 2018, dans le quartier Grand Standing. La région concentre notre plus grande centrale (1 MWc à Sandiara), une centrale emblématique sur la mosquée Abdoulaye Diop (28 kWc) et plusieurs installations industrielles agro-alimentaires. Pour tout projet à Thiès, l'équipe peut être sur site le jour même.",
+    hook: "Dieye Solar Group est basé à Thiès depuis 2018, dans le quartier Grand Standing. La région concentre notre plus grande centrale au Sénégal (1 MWc à Sandiara), une centrale emblématique sur la mosquée Abdoulaye Diop (28 kWc) et plusieurs installations industrielles agro-alimentaires. Pour tout projet à Thiès, l'équipe peut être sur site le jour même.",
     highlights: [
       { h: "Mosquées, écoles et institutions publiques", d: "Centrales hybrides 20 à 50 kWc. La mosquée Abdoulaye Diop (28,32 kWc, 40 kWh) économise 600 000 FCFA/mois sur Senelec." },
       { h: "Industriels de Sandiara, Diass et Tivaouane", d: "Centrales 100 à 1 000 kWc en injection directe, modèle Sungrow 115 kW × 7 déjà déployé à Sandiara." },
@@ -172,7 +172,7 @@ export const citiesEn = [
     excerpt: 'Thiès is where Dieye Solar Group was born. Villas, mosques, workshops, schools and farms across the region benefit from quick site visits and 24-hour service.',
     image: 'equipe-dsg',
     imageAlt: 'The Dieye Solar Group team at a site in Thiès',
-    hook: 'Dieye Solar Group has been based in Thiès (Grand Standing district) since 2018. The region hosts our largest plant (1 MWc in Sandiara), a flagship 28 kWc plant on the Abdoulaye Diop mosque, and several agri-food industrial installations. For any project in Thiès, our team can be on site the same day.',
+    hook: 'Dieye Solar Group has been based in Thiès (Grand Standing district) since 2018. The region hosts our largest plant in Senegal (1 MWc in Sandiara), a flagship 28 kWc plant on the Abdoulaye Diop mosque, and several agri-food industrial installations. For any project in Thiès, our team can be on site the same day.',
     highlights: [
       { h: 'Mosques, schools, public institutions', d: '20-50 kWc hybrid systems. The Abdoulaye Diop mosque (28.32 kWc, 40 kWh) saves USD 1,000/month on Senelec.' },
       { h: 'Industrial sites in Sandiara, Diass, Tivaouane', d: '100-1,000 kWc direct-injection plants, Sungrow 115 kW × 7 model already deployed in Sandiara.' },

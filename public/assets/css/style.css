@@ -307,6 +307,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .f-grid fieldset.field legend { display: block; padding: 0; margin-bottom: 10px; font-weight: 700; font-size: 15px; color: var(--ink); }
 .day-group[aria-invalid='true'] .chip span { border-color: #c62828; }
 [data-other-field][hidden] { display: none; }
+[data-water][hidden] { display: none; }
+.f-grid > .f-grid { margin-top: 0; }
 .reg-form { position: relative; }
 .reg-side { position: sticky; top: calc(var(--header-h) + 24px); }
 .reg-side h3 { font-family: var(--font-d); font-size: 22px; color: #fff; text-transform: none; letter-spacing: -0.01em; margin-bottom: 8px; }
