@@ -29,6 +29,7 @@ const CATS = () => [
     ['Dyness 5 kWh', 'dyness', t('Batterie lithium', 'Lithium battery'), ['CASEM AFRICA, Thiès', 'projet-installation-solaire-casem-africa.html']],
     ['Dyness 10 kWh', 'dyness', t('Batterie lithium, modules associables', 'Lithium battery, stackable modules'), [t('Villa à la Somone', 'Villa in La Somone'), 'projet-villa-somone.html']],
     ['Dyness 16 kWh', 'dyness', t('Batterie lithium grande capacité', 'High-capacity lithium battery'), null],
+    ['Uhome 5 kWh', 'uhome', t('Batterie lithium', 'Lithium battery'), null],
     ['Uhome 10 kWh', 'uhome', t('Batterie lithium', 'Lithium battery'), null],
     ['Uhome 16 kWh', 'uhome', t('Batterie lithium grande capacité', 'High-capacity lithium battery'), [t('Maison à Grand Mbao', 'Home in Grand Mbao'), 'projet-installation-solaire-grand-mbao.html']],
     ['GSB 10 kWh', null, t('Batterie lithium', 'Lithium battery'), [t('Villa aux Mamelles', 'Villa in Les Mamelles'), 'projet-villa-mamelles.html']],
