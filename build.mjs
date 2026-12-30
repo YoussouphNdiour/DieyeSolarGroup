@@ -206,7 +206,7 @@ function buildPages() {
   // Visite de l'usine partenaire en Inde (marque DIEYE SOLAR)
   add('visite-usine-inde.html', {
     active: 'group',
-    image: 'inde-ceo-toiture-usine',
+    image: 'inde-dg-ligne-assemblage',
     title: t("Fabrication d'un panneau solaire en Inde : visite de l'usine DIEYE SOLAR", 'How a solar panel is made in India: DIEYE SOLAR factory visit'),
     description: t("Visite en vidéo de l'usine partenaire de Dieye Solar Group en Inde : de la matière première au panneau fini. Panneau DIEYE SOLAR 630 W bifacial TOPCon G12R, garantie de performance 30 ans.", 'Video tour of Dieye Solar Group’s partner factory in India: from raw material to finished panel. DIEYE SOLAR 630 W bifacial TOPCon G12R panel, 30-year performance warranty.'),
     ld: indeLd(),

@@ -27,7 +27,7 @@ export function indeLd() {
 
 export const indeTeaser = () => `<section class="section section-paper brand-feature-sec">
   <div class="wrap brand-feature">
-    <div class="bf-photo" data-reveal>${picture('inde-ceo-toiture-usine', t("Le PDG de Dieye Solar Group sur la toiture de l'usine partenaire en Inde, couverte de panneaux solaires", 'The CEO of Dieye Solar Group on the roof of the partner factory in India, covered with solar panels'))}</div>
+    <div class="bf-photo" data-reveal>${picture('inde-dg-ligne-assemblage', t("Le PDG de Dieye Solar Group devant une ligne d'assemblage de panneaux solaires, dans l'usine partenaire en Inde", 'The CEO of Dieye Solar Group by a solar panel assembly line, in the partner factory in India'))}</div>
     <div data-reveal>
       ${kicker(t('Notre propre marque', 'Our own brand'))}
       <h2>${t('DIEYE SOLAR : on a visité l’usine en Inde.', 'DIEYE SOLAR: we visited the factory in India.')}</h2>
@@ -39,7 +39,7 @@ export const indeTeaser = () => `<section class="section section-paper brand-fea
 </section>`;
 
 export function indeBody({ pageHero }) {
-  return `${pageHero({ kickerText: t('DIEYE SOLAR', 'DIEYE SOLAR'), title: t("Dans les coulisses de la fabrication d'un panneau solaire en Inde.", 'Behind the scenes of making a solar panel in India.'), lead: t("Comment fabrique-t-on un panneau solaire ? Dieye Solar Group vous emmène dans son usine partenaire en Inde, de la matière première au produit fini.", 'How is a solar panel made? Dieye Solar Group takes you inside its partner factory in India, from raw material to finished product.'), image: 'inde-toiture-usine-large', alt: t("Le dirigeant de Dieye Solar Group sur la toiture solaire de l'usine partenaire en Inde", 'The head of Dieye Solar Group on the solar roof of the partner factory in India'), crumbs: [[t('Le groupe', 'About us'), 'groupe.html'], [t('Visite en Inde', 'Visit to India')]], actions: false })}
+  return `${pageHero({ kickerText: t('DIEYE SOLAR', 'DIEYE SOLAR'), title: t("Dans les coulisses de la fabrication d'un panneau solaire en Inde.", 'Behind the scenes of making a solar panel in India.'), lead: t("Comment fabrique-t-on un panneau solaire ? Dieye Solar Group vous emmène dans son usine partenaire en Inde, de la matière première au produit fini.", 'How is a solar panel made? Dieye Solar Group takes you inside its partner factory in India, from raw material to finished product.'), image: 'inde-dg-ligne-assemblage', alt: t("Le dirigeant de Dieye Solar Group devant une ligne d'assemblage de panneaux solaires, dans l'usine partenaire en Inde", 'The head of Dieye Solar Group by a solar panel assembly line, in the partner factory in India'), crumbs: [[t('Le groupe', 'About us'), 'groupe.html'], [t('Visite en Inde', 'Visit to India')]], actions: false })}
 <section class="section">
   <div class="wrap brand-feature">
     <div class="bf-photo" data-reveal>${picture('inde-dg-ligne-assemblage', t("Le PDG de Dieye Solar Group devant une ligne d'assemblage de panneaux solaires, dans l'usine partenaire en Inde", 'The CEO of Dieye Solar Group by a solar panel assembly line, in the partner factory in India'), { eager: true })}</div>
