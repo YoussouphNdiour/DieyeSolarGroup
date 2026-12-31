@@ -7,6 +7,29 @@ RewriteCond %{HTTP_HOST} !^www\. [NC]
 RewriteCond %{HTTP_HOST} ^(?:www\.)?(.+)$ [NC]
 RewriteRule ^ https://www.%1%{REQUEST_URI} [L,R=301]
 
+# Restes de l'ancien site WordPress : 410 (supprimé définitivement) pour que Google les retire de l'index
+RewriteRule ^(wp-includes|wp-content|wp-admin)(/.*)?$ - [G,L]
+RewriteRule ^(xmlrpc|wp-login|wp-config|wp-cron|wp-signup|wp-trackback|wp-links-opml|wp-load|wp-mail|wp-settings|wp-activate|wp-blog-header|wp-comments-post)\.php$ - [G,L]
+
+# Anciennes adresses et liens de blog dans la mauvaise langue (vus en 404 dans Search Console)
+RewriteRule ^contact/?$ /contact.html [R=301,L]
+RewriteRule ^en/blog-prix-installation-solaire-senegal-2026\.html$ /en/blog-solar-installation-cost-senegal-2026.html [R=301,L]
+RewriteRule ^blog-solar-installation-cost-senegal-2026\.html$ /en/blog-solar-installation-cost-senegal-2026.html [R=301,L]
+RewriteRule ^en/blog-financer-installation-solaire-senegal-wave-leasing-tontine\.html$ /en/blog-financing-solar-installation-senegal-wave-leasing.html [R=301,L]
+RewriteRule ^blog-financing-solar-installation-senegal-wave-leasing\.html$ /en/blog-financing-solar-installation-senegal-wave-leasing.html [R=301,L]
+RewriteRule ^en/blog-batterie-solaire-lithium-plomb-deye-victron-comparatif\.html$ /en/blog-solar-battery-lithium-vs-lead-deye-vs-victron-comparison.html [R=301,L]
+RewriteRule ^blog-solar-battery-lithium-vs-lead-deye-vs-victron-comparison\.html$ /en/blog-solar-battery-lithium-vs-lead-deye-vs-victron-comparison.html [R=301,L]
+RewriteRule ^en/blog-raccordement-senelec-autoconsommation-revente-surplus-senegal\.html$ /en/blog-senelec-grid-connection-self-consumption-surplus-feed-in-senegal.html [R=301,L]
+RewriteRule ^blog-senelec-grid-connection-self-consumption-surplus-feed-in-senegal\.html$ /en/blog-senelec-grid-connection-self-consumption-surplus-feed-in-senegal.html [R=301,L]
+RewriteRule ^en/blog-pompage-solaire-agricole-senegal-dimensionnement-cout\.html$ /en/blog-agricultural-solar-pumping-senegal-sizing-cost.html [R=301,L]
+RewriteRule ^blog-agricultural-solar-pumping-senegal-sizing-cost\.html$ /en/blog-agricultural-solar-pumping-senegal-sizing-cost.html [R=301,L]
+RewriteRule ^en/blog-chambre-froide-solaire-senegal-agro-industrie-cout-rentabilite\.html$ /en/blog-solar-cold-room-senegal-agro-industry-cost-roi.html [R=301,L]
+RewriteRule ^blog-solar-cold-room-senegal-agro-industry-cost-roi\.html$ /en/blog-solar-cold-room-senegal-agro-industry-cost-roi.html [R=301,L]
+RewriteRule ^en/blog-devenir-technicien-solaire-senegal-formation-salaire\.html$ /en/blog-become-solar-technician-senegal-training-salary.html [R=301,L]
+RewriteRule ^blog-become-solar-technician-senegal-training-salary\.html$ /en/blog-become-solar-technician-senegal-training-salary.html [R=301,L]
+RewriteRule ^en/blog-solaire-vs-groupe-electrogene-senegal-comparatif-10-ans\.html$ /en/blog-solar-vs-diesel-generator-senegal-10-year-comparison.html [R=301,L]
+RewriteRule ^blog-solar-vs-diesel-generator-senegal-10-year-comparison\.html$ /en/blog-solar-vs-diesel-generator-senegal-10-year-comparison.html [R=301,L]
+
 # Pages d'erreur
 ErrorDocument 404 /404.html
 

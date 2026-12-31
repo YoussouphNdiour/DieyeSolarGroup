@@ -50,7 +50,7 @@ export const en = {
         'Three figures size the system: the volume of water needed per day, the total lift (pumping water level, tank height and pipe losses) and sunshine, around 5 to 6 peak sun hours per day in Senegal.',
         'Indicative example: lifting 30 m³ per day over 50 m takes about 4 kWh of hydraulic energy per day, i.e. a solar array of around 2 kWp once pump efficiency and a safety margin are included. Only the borehole flow test gives the right figures.',
       ],
-      sizingLink: ['blog-pompage-solaire-agricole-senegal-dimensionnement-cout.html', 'Read our guide: sizing and cost of agricultural solar pumping'],
+      sizingLink: ['blog-agricultural-solar-pumping-senegal-sizing-cost.html', 'Read our guide: sizing and cost of agricultural solar pumping'],
       brands: [
         ['Caprari', 'Submersible and surface pumps for boreholes, irrigation and water supply.'],
         ['Lorentz', 'Pumps and drives designed for solar pumping.'],
