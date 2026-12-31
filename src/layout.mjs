@@ -159,6 +159,7 @@ function footer() {
         </ul>
       </div>
     </div>
+    <p class="f-zones"><strong>${t('Zones d’intervention', 'Service areas')}</strong> ${[['Thiès', 'thies'], ['Dakar', 'dakar'], ['Touba', 'touba'], ['Mbour', 'mbour'], ['Saint-Louis', 'saint-louis'], ['Kaolack', 'kaolack']].map(([c, s]) => `<a href="${s}.html">${t('Solaire à', 'Solar in')} ${c}</a>`).join(' · ')} · <a href="faq.html">${t('Questions fréquentes', 'FAQ')}</a> · <a href="blog.html">Blog</a></p>
     <div class="f-bottom">
       <p>© <span data-year>2026</span> ${company.legal}. ${t('Tous droits réservés.', 'All rights reserved.')}</p>
       <ul><li><a href="groupe.html">${t('Le groupe', 'About us')}</a></li><li><a href="boutique.html">${t('Boutique', 'Shop')}</a></li><li><a href="distributeur-felicity-solar-thies.html">${t('Distributeur Felicity Solar', 'Felicity Solar distributor')}</a></li><li><a href="visite-usine-inde.html">${t('Visite de l’usine en Inde', 'Factory visit in India')}</a></li><li><a href="prosolar-academy.html">ProSolar Academy</a></li><li><a href="mentions-legales.html">${t('Mentions légales', 'Legal notice')}</a></li><li><a href="contact.html">Contact</a></li></ul>
@@ -173,7 +174,7 @@ function footer() {
 // horaires, note et liens vers les autres pages pour un knowledge graph complet.
 const localBusinessLd = () => ({
   '@context': 'https://schema.org',
-  '@type': ['LocalBusiness', 'Electrician', 'EnergyEfficiencyConsultant'],
+  '@type': ['LocalBusiness', 'Electrician', 'GeneralContractor'],
   '@id': `${company.url}/#organization`,
   name: company.name,
   alternateName: [company.short, 'DSG', 'Dieye Solar Group SAS'],
@@ -209,6 +210,8 @@ const localBusinessLd = () => ({
     { '@type': 'AdministrativeArea', name: 'Dakar' },
     { '@type': 'AdministrativeArea', name: 'Mbour' },
     { '@type': 'AdministrativeArea', name: 'Saint-Louis' },
+    { '@type': 'AdministrativeArea', name: 'Touba' },
+    { '@type': 'AdministrativeArea', name: 'Kaolack' },
   ],
   knowsAbout: [
     'Énergie solaire photovoltaïque',
@@ -224,7 +227,7 @@ const localBusinessLd = () => ({
     '@type': 'OfferCatalog',
     name: t('Nos activités', 'Our services'),
     itemListElement: services.map((s) => ({
-      '@type': 'OfferCatalogItem',
+      '@type': 'Offer',
       itemOffered: { '@type': 'Service', name: s.title, description: s.short, url: `${company.url}/${s.slug}.html` },
     })),
   },
@@ -296,7 +299,7 @@ export { courseJsonLd };
 // date, mots-clefs, image). Le FAQPage reprend les Q/R, qui se classent très bien
 // en snippet Google et sont aussi lues par les LLM (ChatGPT, Claude, Perplexity).
 export function articleJsonLd(a, author) {
-  const url = `${company.url}${lang === 'en' ? '/en' : ''}/blog/${a.slug}.html`;
+  const url = `${company.url}${lang === 'en' ? '/en' : ''}/blog-${a.slug}.html`;
   const article = {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -378,8 +381,66 @@ export function breadcrumbJsonLd(items) {
   });
 }
 
+// Titres courts pour Google (≈ 60 caractères affichés) quand le titre éditorial est trop long.
+// Le titre H1 de la page ne change pas : seule la balise <title> (et og:title) utilise ces versions.
+const SEO_TITLES = {
+  'fr:index.html': 'DSG – Dieye Solar Group | Solaire, forage, BTP au Sénégal',
+  'fr:blog-batterie-solaire-lithium-plomb-deye-victron-comparatif.html': 'Batterie lithium ou plomb, Deye ou Victron ? | DSG',
+  'fr:blog-chambre-froide-solaire-senegal-agro-industrie-cout-rentabilite.html': 'Chambre froide solaire au Sénégal : coût et rentabilité',
+  'fr:blog-devenir-technicien-solaire-senegal-formation-salaire.html': 'Devenir technicien solaire au Sénégal : formation, salaire',
+  'fr:blog-financer-installation-solaire-senegal-wave-leasing-tontine.html': 'Financer son installation solaire au Sénégal | DSG',
+  'fr:blog-pompage-solaire-agricole-senegal-dimensionnement-cout.html': 'Pompage solaire agricole au Sénégal : dimensionnement, coût',
+  'fr:blog-raccordement-senelec-autoconsommation-revente-surplus-senegal.html': 'Raccordement solaire à Senelec : démarches, revente | DSG',
+  'fr:blog-solaire-vs-groupe-electrogene-senegal-comparatif-10-ans.html': 'Solaire ou groupe électrogène : comparatif sur 10 ans | DSG',
+  'fr:dakar.html': 'Installation solaire à Dakar : villas, PME, immeubles | DSG',
+  'fr:distributeur-felicity-solar-thies.html': 'Felicity Solar au Sénégal : distributeur officiel à Thiès',
+  'fr:faq.html': 'FAQ solaire, pompage et formation au Sénégal | DSG',
+  'fr:kaolack.html': 'Installation solaire à Kaolack : pompage, maraîchage | DSG',
+  'fr:mbour.html': 'Installation solaire à Mbour et sur la Petite Côte | DSG',
+  'fr:panneau-dieye-solar-630w.html': 'Panneau solaire DIEYE SOLAR 630 W bifacial TOPCon | DSG',
+  'fr:saint-louis.html': 'Installation solaire à Saint-Louis : pêche, agriculture',
+  'fr:touba.html': 'Installation solaire à Touba : mosquées, daaras | DSG',
+  'fr:visite-usine-inde.html': "Fabrication d'un panneau solaire : usine DIEYE SOLAR | DSG",
+  'en:index.html': 'DSG – Dieye Solar Group | Solar and boreholes in Senegal',
+  'en:blog-agricultural-solar-pumping-senegal-sizing-cost.html': 'Agricultural solar pumping in Senegal: sizing and cost',
+  'en:blog-become-solar-technician-senegal-training-salary.html': 'Becoming a solar technician in Senegal: training, salary',
+  'en:blog-financing-solar-installation-senegal-wave-leasing.html': 'How to finance a solar installation in Senegal | DSG',
+  'en:blog-senelec-grid-connection-self-consumption-surplus-feed-in-senegal.html': 'Senelec grid connection for solar: steps, feed-in | DSG',
+  'en:blog-solar-battery-lithium-vs-lead-deye-vs-victron-comparison.html': 'Lithium vs lead-acid, Deye vs Victron: which to choose?',
+  'en:blog-solar-cold-room-senegal-agro-industry-cost-roi.html': 'Solar cold room in Senegal: cost and ROI | DSG',
+  'en:blog-solar-vs-diesel-generator-senegal-10-year-comparison.html': 'Solar vs diesel generator: 10-year comparison in Senegal',
+  'en:dakar.html': 'Solar installation in Dakar: villas, SMEs, buildings | DSG',
+  'en:distributeur-felicity-solar-thies.html': 'Felicity Solar in Senegal: official distributor in Thiès',
+  'en:faq.html': 'Solar, pumping and training FAQ for Senegal | DSG',
+  'en:kaolack.html': 'Solar installation in Kaolack: pumping, market gardening',
+  'en:mbour.html': 'Solar installation in Mbour and the Petite Côte | DSG',
+  'en:saint-louis.html': 'Solar installation in Saint-Louis: fishing, agriculture',
+  'en:touba.html': 'Solar installation in Touba: mosques, daaras | DSG',
+  'en:visite-usine-inde.html': 'How a solar panel is made: DIEYE SOLAR factory, India',
+};
+const TITLE_MAX = 60;
+function seoTitle(file, title, home) {
+  const o = SEO_TITLES[`${lang}:${file}`];
+  if (o) return o;
+  if (home) return title;
+  for (const sfx of [' | DSG – Dieye Solar Group', ' | DSG']) if ((title + sfx).length <= TITLE_MAX) return title + sfx;
+  return title;
+}
+// Meta description : Google coupe vers 155-160 caractères. On garde la ou les premières phrases
+// qui tiennent, sinon on coupe au dernier mot avec « … ».
+const DESC_MAX = 158;
+function seoDescription(d) {
+  d = String(d).replace(/\s+/g, ' ').trim();
+  if (d.length <= DESC_MAX) return d;
+  const cut = d.slice(0, DESC_MAX + 1);
+  const end = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('! '), cut.lastIndexOf('? '));
+  if (end >= 125) return cut.slice(0, end + 1);
+  return cut.slice(0, cut.lastIndexOf(' ')).replace(/[\s,;:–—-]+$/, '') + '…';
+}
+
 export function page({ file, title, description, active, body, image = 'hero-centrale-1mwc', home = false, noindex = false, ld = null, alt = null }) {
-  const fullTitle = home ? title : `${title} | DSG – Dieye Solar Group`;
+  const fullTitle = seoTitle(file, title, home);
+  description = seoDescription(description);
   const path = file === 'index.html' ? '' : file;
   const pathFr = alt ? alt.fr : path, pathEn = alt ? alt.en : path;
   const urlFr = `${company.url}/${pathFr}`;

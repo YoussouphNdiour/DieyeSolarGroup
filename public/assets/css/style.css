@@ -464,6 +464,10 @@ input[type='range'] { width: 100%; accent-color: var(--orange); height: 28px; }
 .f-col a:hover { color: var(--yellow); }
 .f-contact li { display: flex; gap: 10px; align-items: flex-start; }
 .f-contact .ico { width: 18px; height: 18px; color: var(--orange); margin-top: 3px; }
+.f-zones { margin-top: 40px; font-size: 14px; line-height: 1.9; }
+.f-zones strong { color: #fff; margin-right: 6px; }
+.f-zones a { text-decoration: none; white-space: nowrap; }
+.f-zones a:hover { color: var(--yellow); }
 .f-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line-light); font-size: 14px; }
 .f-bottom ul { display: flex; flex-wrap: wrap; gap: 10px 24px; }
 .f-bottom a { text-decoration: none; }

@@ -370,8 +370,8 @@ ${ctaBand()}`,
       title: p.title,
       ld: projectJsonLd(p),
       description: t(
-        `${p.title} (${p.place}${p.year ? `, ${p.year}` : ''}) : ${p.summary} Une réalisation Dieye Solar Group.`,
-        `${p.title} (${p.place}${p.year ? `, ${p.year}` : ''}): ${p.summary} A Dieye Solar Group project.`
+        `Réalisation Dieye Solar Group${p.year ? ` (${p.year})` : ''} : ${p.title}. ${p.summary}`,
+        `Dieye Solar Group project${p.year ? ` (${p.year})` : ''}: ${p.title}. ${p.summary}`
       ),
       body: `${pageHero({ kickerText: p.year ? `${p.category} · ${p.year}` : p.category, title: p.title, lead: `${p.place}. ${p.summary}`, image: p.image, alt: `${p.title}, ${p.place}`, crumbs: [[t('Réalisations', 'Projects'), 'realisations.html'], [p.title]], actions: false })}
 <section class="section">
