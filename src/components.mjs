@@ -206,7 +206,7 @@ const vidFigure = ({ file, poster, title, sub, portrait = false }) => `<figure c
     </video>
     <button class="vid-play" type="button" aria-label="${t('Lire la vidéo', 'Play video')} : ${esc(title)}">${icon('play')}</button>
   </div>
-  <figcaption><strong>${title}</strong>${sub ? `<span>${sub}</span>` : ''}</figcaption>
+  <figcaption><strong><a class="vid-link" href="video-${file}.html">${title}</a></strong>${sub ? `<span>${sub}</span>` : ''}</figcaption>
 </figure>`;
 
 export const videoCard = (p) =>

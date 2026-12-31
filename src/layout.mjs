@@ -159,7 +159,7 @@ function footer() {
         </ul>
       </div>
     </div>
-    <p class="f-zones"><strong>${t('Zones d’intervention', 'Service areas')}</strong> ${[['Thiès', 'thies'], ['Dakar', 'dakar'], ['Touba', 'touba'], ['Mbour', 'mbour'], ['Saint-Louis', 'saint-louis'], ['Kaolack', 'kaolack']].map(([c, s]) => `<a href="${s}.html">${t('Solaire à', 'Solar in')} ${c}</a>`).join(' · ')} · <a href="faq.html">${t('Questions fréquentes', 'FAQ')}</a> · <a href="blog.html">Blog</a></p>
+    <p class="f-zones"><strong>${t('Zones d’intervention', 'Service areas')}</strong> ${[['Thiès', 'thies'], ['Dakar', 'dakar'], ['Touba', 'touba'], ['Mbour', 'mbour'], ['Saint-Louis', 'saint-louis'], ['Kaolack', 'kaolack']].map(([c, s]) => `<a href="${s}.html">${t('Solaire à', 'Solar in')} ${c}</a>`).join(' · ')} · <a href="faq.html">${t('Questions fréquentes', 'FAQ')}</a> · <a href="blog.html">Blog</a> · <a href="videos.html">${t('Vidéos', 'Videos')}</a></p>
     <div class="f-bottom">
       <p>© <span data-year>2026</span> ${company.legal}. ${t('Tous droits réservés.', 'All rights reserved.')}</p>
       <ul><li><a href="groupe.html">${t('Le groupe', 'About us')}</a></li><li><a href="boutique.html">${t('Boutique', 'Shop')}</a></li><li><a href="distributeur-felicity-solar-thies.html">${t('Distributeur Felicity Solar', 'Felicity Solar distributor')}</a></li><li><a href="visite-usine-inde.html">${t('Visite de l’usine en Inde', 'Factory visit in India')}</a></li><li><a href="prosolar-academy.html">ProSolar Academy</a></li><li><a href="mentions-legales.html">${t('Mentions légales', 'Legal notice')}</a></li><li><a href="contact.html">Contact</a></li></ul>
@@ -400,6 +400,8 @@ const SEO_TITLES = {
   'fr:panneau-dieye-solar-630w.html': 'Panneau solaire DIEYE SOLAR 630 W bifacial TOPCon | DSG',
   'fr:saint-louis.html': 'Installation solaire à Saint-Louis : pêche, agriculture',
   'fr:touba.html': 'Installation solaire à Touba : mosquées, daaras | DSG',
+  'fr:video-dieye-solar-usine-inde-1.html': "Usine DIEYE SOLAR en Inde : fabrication d'un panneau (1/2)",
+  'fr:video-dieye-solar-usine-inde-2.html': "Usine DIEYE SOLAR en Inde : fabrication d'un panneau (2/2)",
   'fr:visite-usine-inde.html': "Fabrication d'un panneau solaire : usine DIEYE SOLAR | DSG",
   'en:index.html': 'DSG – Dieye Solar Group | Solar and boreholes in Senegal',
   'en:blog-agricultural-solar-pumping-senegal-sizing-cost.html': 'Agricultural solar pumping in Senegal: sizing and cost',

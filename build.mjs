@@ -2,6 +2,7 @@
 import { indeBody, indeLd, indeTeaser, indeFaq, productBody, productFaq } from './src/inde.mjs';
 import { felicityBody, felicityLd, felicityTeaser, FEL_PAGE } from './src/felicity.mjs';
 import { boutiqueBody } from './src/boutique.mjs';
+import { videoPages } from './src/videos.mjs';
 import { mkdirSync, readFileSync, writeFileSync, statSync } from 'node:fs';
 import { company, services, projects, fieldPhotos, academy, clips, lang, t, setLang } from './src/data.mjs';
 import { page, icon, esc, waLink, base, img, projectJsonLd, courseJsonLd, articleJsonLd, breadcrumbJsonLd, faqPageJsonLd, cityBusinessJsonLd, setInlineCss } from './src/layout.mjs';
@@ -810,6 +811,9 @@ ${ctaBand()}`,
       body: cityBody(c),
     });
   });
+
+  // ---------- Pages de lecture vidéo ----------
+  videoPages().forEach(([f, o]) => add(f, o));
 
   // 404
   add('404.html', {
